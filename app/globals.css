@@ -4,6 +4,8 @@
 
 /* ─── 2.0 设计系统 Token ─────────────────────────────────── */
 :root {
+  color-scheme: light;
+
   /* 字体 */
   --font: -apple-system, 'PingFang SC', 'Helvetica Neue', 'Segoe UI', sans-serif;
   --font-mono: 'SF Mono', 'Menlo', 'Noto Sans Mono', 'Consolas', monospace;
@@ -60,6 +62,8 @@
 
 /* ─── 暗色模式 Token 覆盖 ──────────────────────────────── */
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --bg-0: #020810;
   --bg-1: #0a1020;
   --bg-2: #141e30;

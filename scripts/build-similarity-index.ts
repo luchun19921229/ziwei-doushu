@@ -48,6 +48,8 @@ interface CompactRecord {
   h: number;
   /** gender 0=male 1=female */
   g: number;
+  /** mingGong branch 0-11 */
+  mg: number;
   /** shenGong branch 0-11 */
   sg: number;
   /** wuxingJuName */
@@ -120,6 +122,7 @@ async function processFile(filePath: string, buckets: Map<string, CompactRecord[
           d: bi.day,
           h: bi.hour,
           g: bi.gender === 'female' ? 1 : 0,
+          mg: mingGongBranch,
           sg: shenGongBranch,
           jn: chart.wuxingJuName || '',
           sp: starPresence,
@@ -171,17 +174,15 @@ async function main() {
     for (const r of results) {
       if (r.status === 'rejected') console.error(`❌ ${r.reason}`);
     }
-    // Count records in this batch
-    for (const [, arr] of buckets) {
-      totalRecords = 0;
-      for (const [, a] of buckets) totalRecords += a.length;
-      break;
+    totalRecords = 0;
+    for (const arr of buckets.values()) {
+      totalRecords += arr.length;
     }
   }
 
   // Final count
   totalRecords = 0;
-  for (const [, arr] of buckets) totalRecords += arr.length;
+  for (const arr of buckets.values()) totalRecords += arr.length;
   const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
   console.log(`✅ 处理完成: ${totalRecords.toLocaleString()} 条命盘, 耗时 ${elapsed}s`);
 

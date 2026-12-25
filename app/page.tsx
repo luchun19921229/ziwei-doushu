@@ -275,6 +275,8 @@ const STAR_BRIEF: Record<string, { attr: string; brief: string }> = {
 
 // ─── 功能视觉装饰 ────────────────────────────────────────
 function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType<typeof useColors> }) {
+  const [sel, setSel] = useState<string | null>(null);
+
   if (index === 0) {
     return (
       <div className="flex flex-col items-center justify-center h-full gap-5">
@@ -305,7 +307,6 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
   }
 
   if (index === 1) {
-    const [sel, setSel] = useState<string | null>(null);
     const selInfo = sel ? (STAR_BRIEF[sel] ?? SIHUA_BRIEF[sel] ?? null) : null;
     return (
       <div className="flex flex-col gap-4 h-full justify-center">
