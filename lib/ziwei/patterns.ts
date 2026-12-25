@@ -12,10 +12,14 @@
  *  - 《紫微斗数全集》（陈抟祖师传，明代刊本）
  *  - 《紫微斗数全书》（罗洪先编，明代刊本）
  *  - 《骨髓赋》《女命骨髓赋》《十二宫诸星得地合格诀》
- *  - 倪海厦《天纪》紫微斗数讲义
+ *  - 倪师《天纪》紫微斗数讲义
  */
 
-import type { ZiweiChart, Palace, Star } from './types';
+import 'server-only';
+import type { ZiweiChart, Palace, Star, SiHua } from './types';
+import { detectDingGui } from './patterns-dinggui';
+import { detectDingFu } from './patterns-dingfu';
+import { detectDingPin } from './patterns-dingpin';
 
 // ────────────────── 类型 ──────────────────
 export interface PatternCondition {
@@ -98,6 +102,13 @@ function isDim(palace: Palace, starName: string): boolean {
 function getStarSiHua(palace: Palace, starName: string): Star['siHua'] | undefined {
   return findStar(palace, starName)?.siHua;
 }
+// 四化挂在星曜的 siHua 字段上，不是独立星名——不能用 hasStar / sanFangAllStars 查「化禄」
+function palaceHasSiHua(palace: Palace, hua: SiHua): boolean {
+  return palace.stars.some(s => s.siHua === hua);
+}
+function sanFangHasSiHua(chart: ZiweiChart, hua: SiHua): boolean {
+  return getSanFangPalaces(chart).some(p => palaceHasSiHua(p, hua));
+}
 const BRANCH_NAMES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 
 // ────────────────── 正格识别器 ──────────────────
@@ -170,7 +181,7 @@ function detectFuXiangChaoYuan(chart: ZiweiChart, ming: Palace, patterns: Patter
   const required = ['天府坐命三方', '天相坐命三方', '两星不同宫'];
   const bonus: string[] = [];
   const breaking: string[] = [];
-  if (hasStar(ming, '禄存') || hasStar(ming, '化禄')) bonus.push('命宫见禄');
+  if (hasStar(ming, '禄存') || palaceHasSiHua(ming, '禄')) bonus.push('命宫见禄');
   if (sanFangAllStars(chart).has('左辅')) bonus.push('再会左辅');
   if (hasShaInPalace(ming, SHA_HARD)) breaking.push('命宫坐煞星');
   if (sanFangShaCount(chart, SHA_HARD) >= 3) breaking.push('三方四正煞星过多');
@@ -203,7 +214,7 @@ function detectYangLiangChangLu(chart: ZiweiChart, ming: Palace, patterns: Patte
   const breaking: string[] = [];
   if (isBright(sun, '太阳')) bonus.push('太阳庙旺');
   if (isBright(liang, '天梁')) bonus.push('天梁庙旺');
-  if (sanFangSet.has('化科')) bonus.push('再会化科');
+  if (sanFangHasSiHua(chart, '科')) bonus.push('再会化科');
   if (isDim(sun, '太阳')) breaking.push('太阳落陷（阳梁失辉）');
   if (sanFangShaCount(chart, SHA_HARD) >= 2) breaking.push('三方煞重');
 
@@ -293,7 +304,7 @@ function detectShaPoLang(chart: ZiweiChart, ming: Palace, patterns: Pattern[]) {
   const required = ['七杀、破军、贪狼三星齐入命宫三方四正'];
   const bonus: string[] = [];
   const breaking: string[] = [];
-  if (sanFangSet.has('化禄') || sanFangSet.has('化权')) bonus.push('三方有化禄或化权（动得有力）');
+  if (sanFangHasSiHua(chart, '禄') || sanFangHasSiHua(chart, '权')) bonus.push('三方有化禄或化权（动得有力）');
   if (sanFangSet.has('左辅') && sanFangSet.has('右弼')) bonus.push('辅弼同会（变动中得贵人）');
   if (sanFangShaCount(chart, SHA_HARD) >= 3) breaking.push('煞星过重（动而无成）');
   if (hasShaInPalace(ming, SHA_KONG)) breaking.push('命坐空劫（动得辛苦）');
@@ -318,7 +329,7 @@ function detectJiYueTongLiang(chart: ZiweiChart, ming: Palace, patterns: Pattern
   const bonus: string[] = [];
   const breaking: string[] = [];
   if (sanFangSet.has('文昌') || sanFangSet.has('文曲')) bonus.push('再会昌曲');
-  if (sanFangSet.has('化科')) bonus.push('再会化科');
+  if (sanFangHasSiHua(chart, '科')) bonus.push('再会化科');
   if (sanFangShaCount(chart, SHA_HARD) >= 3) breaking.push('煞星过多（机月同梁忌煞）');
   if (hasShaInPalace(ming, SHA_HARD)) breaking.push('命宫坐煞');
 
@@ -575,7 +586,7 @@ function detectFuBiJiaMing(chart: ZiweiChart, patterns: Pattern[]) {
   patterns.push({
     name: '辅弼夹命',
     level: 'excellent',
-    description: '左辅右弼夹命，一生贵人不断、逢凶化吉。适合走仕途、大企业管理，有贵人提携之命。古书云"左辅右弼，终身福厚"。',
+    description: '左辅右弼夹命，传统论述认为此格象征贵人相助与福厚特质。适合走仕途、大企业管理等能发挥组织才能的方向。古书云"左辅右弼，终身福厚"——强调此格在组织协调中的优势。',
     palaces: ['命宫', prev.name, next.name],
     conditions: { required, bonus, breaking },
     source: '《紫微斗数全书·辅弼夹命》',
@@ -775,7 +786,7 @@ function detectLianShaYang(chart: ZiweiChart, patterns: Pattern[]) {
   patterns.push({
     name: '廉杀羊',
     level: 'caution',
-    description: '廉贞、七杀、擎羊三星会照命宫三方，古书警示之凶格。主血光、官非、意外。本命有此格不必惊慌，但流年大限再触发时需特别谨慎驾驶、避免冲突、注意手术风险。',
+    description: '廉贞、七杀、擎羊三星会照命宫三方，传统论述中标记为需要特别关注的组合。此格在大限流年触发时提醒保持谨慎态度：驾驶安全、人际和平、医疗决策需理性——强调主动管理而非消极宿命。',
     palaces: ['命宫'],
     conditions: { required: ['廉贞、七杀、擎羊三星会照三方四正'] },
     source: '《紫微斗数全书·廉杀羊》',
@@ -790,7 +801,7 @@ function detectJuHuoYang(chart: ZiweiChart, patterns: Pattern[]) {
   patterns.push({
     name: '巨火羊',
     level: 'caution',
-    description: '巨门、火星、擎羊三星会照，古书云"巨火羊，终身缢死"——古时凶格。现代理解为：易因口舌、激烈冲突而招大祸。需修身养性、慎言慎行，避免极端情绪。',
+    description: '巨门、火星、擎羊三星会照，传统古籍记载此格为需要警惕之组合（古文"终身缢死"为宿命论表述，今已不适用）。现代理解为：此组合象征直言易触发冲突、情绪激烈时需要自我觉察。修养方向是：练习温和表达、主动化解对立、培养情绪管理。',
     palaces: ['命宫'],
     conditions: { required: ['巨门、火星、擎羊三星会照三方四正'] },
     source: '《紫微斗数骨髓赋·巨火羊》',
@@ -805,7 +816,7 @@ function detectLingChangTuoWu(chart: ZiweiChart, patterns: Pattern[]) {
   patterns.push({
     name: '铃昌陀武',
     level: 'caution',
-    description: '铃星、文昌、陀罗、武曲四星齐会，古书云"铃昌陀武，限至投河"——古时大凶格。本命有此组合本身不必恐慌，但流年大限触发时需高度警觉重大决策、情绪起伏、水边活动。',
+    description: '铃星、文昌、陀罗、武曲四星齐会，传统古籍记载此为需要特别关注之组合（古文"限至投河"为宿命论表述，非现代理解）。现代建议为：此组合在大限流年触发时，提醒理性处理重大决策、关注情绪波动、维持生活的稳定性——强调主动管理而非消极等待。',
     palaces: ['命宫'],
     conditions: { required: ['铃星、文昌、陀罗、武曲四星会照三方四正'] },
     source: '《紫微斗数骨髓赋·铃昌陀武》',
@@ -826,7 +837,7 @@ function detectMaTouDaiJian(chart: ZiweiChart, ming: Palace, patterns: Pattern[]
   patterns.push({
     name: '马头带箭',
     level: bonus.length ? 'good' : 'caution',
-    description: '擎羊于午宫坐命，号"马头带箭"。古书云"威镇边疆"——主刚毅果决、有冲杀之力，宜军警武职、运动员、外科医师。但同时主危险与意外，需配合杀破狼或贵人方为大格，否则反主血光。',
+    description: '擎羊于午宫坐命，号"马头带箭"，古书云"威镇边疆"。此格象征果决行动力与竞争精神，适合需要执行力与果敢决策的职业方向。传统论述同时提醒此格需要配合吉利星曜才能最优发挥——强调组合影响而非单星独论。',
     palaces: ['命宫'],
     conditions: { required, bonus },
     source: '《紫微斗数骨髓赋·马头带箭》',
@@ -928,7 +939,7 @@ function detectHuaKeRuMingShen(chart: ZiweiChart, patterns: Pattern[]) {
   }
 }
 
-/** 机月同梁三星会（降级版）：天机/太阴/天同/天梁 任 3 星齐入三方四正 */
+/** 机月同梁三星会（3 星不全格，非四星真格）：天机/太阴/天同/天梁 任 3 星齐入三方四正 */
 function detectJiYueTongLiangPartial(chart: ZiweiChart, ming: Palace, patterns: Pattern[]) {
   const sanFangSet = sanFangAllStars(chart);
   const has = ['天机', '太阴', '天同', '天梁'].filter(s => sanFangSet.has(s));
@@ -938,10 +949,10 @@ function detectJiYueTongLiangPartial(chart: ZiweiChart, ming: Palace, patterns: 
   patterns.push({
     name: '机月同梁三星会',
     level: 'neutral',
-    description: `三方四正会齐${has.join('、')}，差${missing.join('、')}未会。机月同梁不全格，文质带谋，但稳定度不如四星齐。仍宜公职、教研、医疗、服务等需要积累与稳定的行业，关键看缺位星与四化的配合。`,
+    description: `机月同梁需天机、太阴、天同、天梁四星齐会三方四正方为完整真格；本盘只会齐其中 3 颗（${has.join('、')}），缺${missing.join('、')}未会，并非完整真格，力量减一档。文质带谋，宜公职、教研、医疗、服务等靠积累与稳定的行业，关键看缺位星与四化的配合。`,
     palaces: getSanFangPalaces(chart).filter(p => has.some(s => getMajorStarNames(p).includes(s))).map(p => p.name),
     conditions: { required: [`三方四正会${has.join('、')}（机月同梁缺${missing.join('、')}）`] },
-    source: '《紫微斗数全书·机月同梁格》（降级版）',
+    source: '《紫微斗数全书·机月同梁格》',
   });
   void ming;
 }
@@ -1014,6 +1025,49 @@ function detectKeQuanShuangHui(chart: ZiweiChart, patterns: Pattern[]) {
   });
 }
 
+// ────────────────── 《全书》四张格表 · 严格判定接入 ──────────────────
+//
+// 卷一〈定贵局〉27 /〈定富局〉6 /〈定贫贱局〉8 共 41 条命盘可判格
+// （〈定杂局〉8 条为大限格，另行架构，未收录）。严格实现见
+// patterns-dinggui/dingfu/dingpin.ts：照原文判，不放宽；安星无解的
+// 条目在源表标 unreachable，不参与判定。识别器分工：
+//  - 本文件原有 41 个识别器：宽松判据，带加分项/破格警示的 UI 文案；
+//  - 严格版：description 即原书注文，source 带原书条目序号，可溯源。
+// 同名时严格版取代宽松版（君臣庆会/府相朝垣/日月夹命/明珠出海 4 条），
+// 宽松版的 bonus/breaking 原样保留——严格条件是宽松条件的子集，
+// 宽松版能触发时其加分判定依然有效。
+// 马头带剑不参与取代：严格版已证 unreachable（注文「不是居午格」否定了
+// 项目所采读法，见 patterns-dinggui.ts 第 10 条），不会产生命中；
+// 宽松版「马头带箭」按原样保留，其判据质量已在核查报告中标 wrong。
+
+interface QuanshuHit {
+  no: number;
+  name: string;
+  note: string;
+  status: string;
+}
+
+function detectQuanshuStrict(chart: ZiweiChart): Pattern[] {
+  const out: Pattern[] = [];
+  const push = (hits: QuanshuHit[], table: string, level: Pattern['level']) => {
+    for (const h of hits) {
+      const tag = h.status === 'disputed' ? '〔存疑格：注文歧义，按最通行读法判定〕' : '';
+      out.push({
+        name: h.name,
+        level,
+        description: `原书第${h.no}条：「${h.note}」${tag}`,
+        palaces: ['命宫'],
+        conditions: { required: [`《全书》${table}第${h.no}条：${h.note}`] },
+        source: `《紫微斗数全书·卷一·${table}》第${h.no}条`,
+      });
+    }
+  };
+  push(detectDingGui(chart), '定贵局', 'excellent');
+  push(detectDingFu(chart), '定富局', 'good');
+  push(detectDingPin(chart), '定贫贱局', 'caution');
+  return out;
+}
+
 // ────────────────── 主入口 ──────────────────
 export function detectPatterns(chart: ZiweiChart): Pattern[] {
   const patterns: Pattern[] = [];
@@ -1071,7 +1125,27 @@ export function detectPatterns(chart: ZiweiChart): Pattern[] {
   detectKuiYueTongHui(chart, patterns);
   detectKeQuanShuangHui(chart, patterns);
 
-  return patterns;
+  // 《全书》四张格表严格判定接入（同名严格版取代宽松版，见上方注释）
+  const strict = detectQuanshuStrict(chart);
+  const looseByName = new Map(patterns.map(p => [p.name, p]));
+  const out = patterns.slice();
+  for (const s of strict) {
+    const loose = looseByName.get(s.name);
+    if (loose) {
+      const idx = out.indexOf(loose);
+      out[idx] = {
+        ...s,
+        conditions: {
+          required: s.conditions!.required,
+          bonus: loose.conditions?.bonus,
+          breaking: loose.conditions?.breaking,
+        },
+      };
+    } else {
+      out.push(s);
+    }
+  }
+  return out;
 }
 
 // ────────────────── 命宫摘要（保持向后兼容）──────────────────
