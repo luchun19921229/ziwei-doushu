@@ -4,12 +4,12 @@ import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import BirthForm from '@/components/BirthForm';
 import type { BirthInfo, ZiweiChart } from '@/lib/ziwei/types';
-import { BRANCHES, PALACE_NAMES_ORDER, STEMS } from '@/lib/ziwei/constants';
+import { BRANCHES, STEMS } from '@/lib/ziwei/constants';
 
 interface SimilarResult {
   record: {
     y: number; m: number; d: number; h: number; g: number;
-    sg: number; jn: string; sp: number[]; sh: number[];
+    mg?: number; sg: number; jn: string; sp: number[]; sh: number[];
   };
   score: number;
   details: {
@@ -70,35 +70,51 @@ export default function SimilarPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-bg-0 text-tx-1">
       {/* 顶部导航 */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
-          <button onClick={() => router.push('/')} className="text-lg font-bold">
+      <nav
+        className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
+        style={{
+          background: 'color-mix(in srgb, var(--bg-0) 88%, transparent)',
+          borderBottom: '1px solid var(--bdr)',
+        }}
+      >
+        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+          <button onClick={() => router.push('/')} className="text-lg font-bold text-tx-0 whitespace-nowrap">
             紫微命盘
           </button>
-          <div className="flex gap-2">
+          <div className="flex gap-2 overflow-x-auto">
             <button
               onClick={() => router.push('/')}
-              className="px-3 py-1.5 text-sm rounded-lg border border-border text-muted-foreground hover:bg-accent transition-colors"
+              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              style={{ border: '1px solid var(--bdr)' }}
             >
               首页
             </button>
             <button
               onClick={() => router.push('/chart')}
-              className="px-3 py-1.5 text-sm rounded-lg border border-border text-muted-foreground hover:bg-accent transition-colors"
+              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              style={{ border: '1px solid var(--bdr)' }}
             >
               排盘
             </button>
             <button
               onClick={() => router.push('/heatmap')}
-              className="px-3 py-1.5 text-sm rounded-lg border border-border text-muted-foreground hover:bg-accent transition-colors"
+              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              style={{ border: '1px solid var(--bdr)' }}
             >
               热力图
             </button>
             <button
+              onClick={() => router.push('/patterns')}
+              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              style={{ border: '1px solid var(--bdr)' }}
+            >
+              格局统计
+            </button>
+            <button
               onClick={() => router.push('/similar')}
-              className="px-3 py-1.5 text-sm rounded-lg bg-primary text-primary-foreground"
+              className="px-3 py-1.5 text-sm rounded-sm bg-ac text-white font-medium whitespace-nowrap"
             >
               相似搜索
             </button>
@@ -109,18 +125,18 @@ export default function SimilarPage() {
       <main className="pt-20 pb-16 px-4 max-w-6xl mx-auto">
         {/* 标题 */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold mb-2">相似命盘搜索</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-3xl font-bold text-tx-0 mb-2">相似命盘搜索</h1>
+          <p className="text-tx-2">
             输入出生信息，在 51.8 万命盘数据库中搜索最相似的命盘
           </p>
-          <p className="text-sm text-muted-foreground/70 mt-1">
+          <p className="text-sm text-tx-3 mt-1">
             基于星曜分布、命宫位置、五行局、四化格局的多维相似度算法
           </p>
         </div>
 
         {/* 搜索表单 */}
         <div className="max-w-2xl mx-auto mb-10">
-          <div className="bg-card rounded-xl border border-border p-6 shadow-sm">
+          <div className="card p-6">
             <BirthForm onSubmit={handleSearch} loading={loading} />
           </div>
         </div>
@@ -128,14 +144,20 @@ export default function SimilarPage() {
         {/* 加载状态 */}
         {loading && (
           <div className="text-center py-12">
-            <div className="inline-block w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full animate-spin mb-4" />
-            <p className="text-muted-foreground">正在搜索相似命盘...</p>
+            <div
+              className="inline-block w-8 h-8 border-4 rounded-full animate-spin mb-4"
+              style={{ borderColor: 'var(--ac-bdr)', borderTopColor: 'var(--ac)' }}
+            />
+            <p className="text-tx-2">正在搜索相似命盘...</p>
           </div>
         )}
 
         {/* 错误 */}
         {error && (
-          <div className="max-w-2xl mx-auto mb-8 p-4 rounded-lg bg-destructive/10 text-destructive text-center">
+          <div
+            className="max-w-2xl mx-auto mb-8 p-4 rounded-sm text-center text-ji"
+            style={{ background: 'rgba(168,50,40,0.08)', border: '1px solid rgba(168,50,40,0.20)' }}
+          >
             {error}
           </div>
         )}
@@ -156,24 +178,24 @@ export default function SimilarPage() {
             </div>
 
             {/* 查询命盘特征 */}
-            <div className="bg-card rounded-xl border border-border p-5 mb-6">
-              <h3 className="font-semibold mb-3">您的命盘特征</h3>
+            <div className="card-flat p-5 mb-6">
+              <h3 className="font-semibold text-tx-0 mb-3">您的命盘特征</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
                 <div>
-                  <span className="text-muted-foreground">命宫: </span>
-                  <span className="font-medium">{BRANCHES[result.queryFeatures.mingGongBranch]}宫</span>
+                  <span className="text-tx-3">命宫: </span>
+                  <span className="font-medium text-tx-0">{BRANCHES[result.queryFeatures.mingGongBranch]}宫</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">五行局: </span>
-                  <span className="font-medium">{result.queryFeatures.wuxingJuName}</span>
+                  <span className="text-tx-3">五行局: </span>
+                  <span className="font-medium text-tx-0">{result.queryFeatures.wuxingJuName}</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">身宫: </span>
-                  <span className="font-medium">{BRANCHES[result.chart.shenGongBranch]}宫</span>
+                  <span className="text-tx-3">身宫: </span>
+                  <span className="font-medium text-tx-0">{BRANCHES[result.chart.shenGongBranch]}宫</span>
                 </div>
                 <div>
-                  <span className="text-muted-foreground">紫微: </span>
-                  <span className="font-medium">{BRANCHES[result.chart.ziweiPos]}宫</span>
+                  <span className="text-tx-3">紫微: </span>
+                  <span className="font-medium text-tx-0">{BRANCHES[result.chart.ziweiPos]}宫</span>
                 </div>
               </div>
               {/* 星曜分布 */}
@@ -182,7 +204,11 @@ export default function SimilarPage() {
                   const branch = result.queryFeatures.starPresence[i];
                   const branchName = branch >= 0 && branch <= 11 ? BRANCHES[branch] : '无';
                   return (
-                    <span key={star} className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded text-xs bg-secondary text-secondary-foreground">
+                    <span
+                      key={star}
+                      className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-xs text-xs bg-bg-1 text-tx-2"
+                      style={{ border: '1px solid var(--bdr)' }}
+                    >
                       {star}→{branchName}
                     </span>
                   );
@@ -194,16 +220,16 @@ export default function SimilarPage() {
             <div className="flex gap-2 mb-4">
               <button
                 onClick={() => setShowChart(false)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  !showChart ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+                className={`px-4 py-2 rounded-sm text-sm font-medium transition-colors ${
+                  !showChart ? 'bg-ac text-white' : 'bg-bg-1 text-tx-2 hover:bg-bg-2'
                 }`}
               >
                 相似命盘 ({result.results.length})
               </button>
               <button
                 onClick={() => setShowChart(true)}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
-                  showChart ? 'bg-primary text-primary-foreground' : 'bg-secondary text-secondary-foreground hover:bg-secondary/80'
+                className={`px-4 py-2 rounded-sm text-sm font-medium transition-colors ${
+                  showChart ? 'bg-ac text-white' : 'bg-bg-1 text-tx-2 hover:bg-bg-2'
                 }`}
               >
                 我的命盘
@@ -217,51 +243,61 @@ export default function SimilarPage() {
                   <SimilarCard key={idx} result={r} rank={idx + 1} />
                 ))}
                 {result.results.length === 0 && (
-                  <div className="text-center py-8 text-muted-foreground">
+                  <div className="text-center py-8 text-tx-3">
                     未找到相似命盘
                   </div>
                 )}
               </div>
             ) : (
               /* 用户命盘简要展示 */
-              <div className="bg-card rounded-xl border border-border p-5">
-                <h3 className="font-semibold mb-4">命盘详情</h3>
+              <div className="card-flat p-5">
+                <h3 className="font-semibold text-tx-0 mb-4">命盘详情</h3>
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 text-xs">
                   {result.chart.palaces.map((palace) => (
                     <div
                       key={palace.branch}
-                      className={`p-2 rounded-lg border ${
-                        palace.isMingGong ? 'border-primary bg-primary/5' : 'border-border'
-                      }`}
+                      className="p-2 rounded-sm"
+                      style={{
+                        border: palace.isMingGong ? '1px solid var(--ac)' : '1px solid var(--bdr)',
+                        background: palace.isMingGong ? 'var(--ac-bg)' : 'var(--bg-1)',
+                      }}
                     >
-                      <div className="font-medium text-sm mb-1">
-                        {PALACE_NAMES_ORDER[palace.branch]}
-                        <span className="text-muted-foreground ml-1">
-                          {BRANCHES[palace.branch]}
+                      <div className="font-medium text-sm text-tx-0 mb-1">
+                        {palace.name}
+                        <span className="text-tx-3 ml-1 font-normal">
                           {STEMS[palace.stem]}
+                          {BRANCHES[palace.branch]}
                         </span>
                       </div>
-                      {palace.isMingGong && <div className="text-[10px] text-primary mb-1">命宫</div>}
-                      {palace.isShenGong && <div className="text-[10px] text-blue-500 mb-1">身宫</div>}
+                      {palace.isMingGong && <div className="text-[10px] text-ac font-medium mb-1">命宫</div>}
+                      {palace.isShenGong && <div className="text-[10px] text-quan font-medium mb-1">身宫</div>}
                       <div className="flex flex-wrap gap-0.5">
                         {palace.stars.map((star, si) => (
                           <span
                             key={si}
-                            className={`inline-block px-1 rounded ${
+                            className={`inline-block px-1 rounded-xs ${
                               star.type === 'major'
-                                ? 'bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200'
+                                ? 'text-ac-dim font-medium'
                                 : star.type === 'sha'
-                                ? 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-200'
-                                : 'bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300'
+                                ? 'text-ji'
+                                : 'text-tx-2'
                             }`}
+                            style={{
+                              background:
+                                star.type === 'major'
+                                  ? 'var(--ac-bg)'
+                                  : star.type === 'sha'
+                                  ? 'rgba(168,50,40,0.08)'
+                                  : 'var(--bg-2)',
+                            }}
                           >
                             {star.name}
-                            {star.siHua && <span className="ml-0.5 text-[9px] text-blue-500">{star.siHua}</span>}
+                            {star.siHua && <span className="ml-0.5 text-[9px] text-quan">{star.siHua}</span>}
                           </span>
                         ))}
                       </div>
                       {palace.daXianAge && (
-                        <div className="text-[10px] text-muted-foreground mt-1">
+                        <div className="text-[10px] text-tx-3 mt-1">
                           大限 {palace.daXianAge[0]}-{palace.daXianAge[1]}
                         </div>
                       )}
@@ -275,7 +311,10 @@ export default function SimilarPage() {
       </main>
 
       {/* 底部 */}
-      <footer className="border-t border-border py-6 text-center text-sm text-muted-foreground">
+      <footer
+        className="py-6 text-center text-sm text-tx-3"
+        style={{ borderTop: '1px solid var(--bdr)' }}
+      >
         <p>紫微斗数排盘引擎 — 51.8 万命盘数据库驱动</p>
       </footer>
     </div>
@@ -284,10 +323,10 @@ export default function SimilarPage() {
 
 function StatCard({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="bg-card rounded-xl border border-border p-4 text-center">
-      <div className="text-2xl font-bold text-primary">{value}</div>
-      <div className="text-xs text-muted-foreground mt-1">{label}</div>
-      {sub && <div className="text-[10px] text-muted-foreground/60">{sub}</div>}
+    <div className="card-flat p-4 text-center">
+      <div className="text-2xl font-bold text-ac">{value}</div>
+      <div className="text-xs text-tx-2 mt-1">{label}</div>
+      {sub && <div className="text-[10px] text-tx-3">{sub}</div>}
     </div>
   );
 }
@@ -298,23 +337,26 @@ function SimilarCard({ result, rank }: { result: SimilarResult; rank: number }) 
   const hourNames = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
 
   // Score color
-  let scoreColor = 'text-green-600';
-  if (score < 80) scoreColor = 'text-amber-600';
-  if (score < 60) scoreColor = 'text-red-500';
+  let scoreColor = 'text-lu';
+  if (score < 80) scoreColor = 'text-ac';
+  if (score < 60) scoreColor = 'text-ji';
 
   return (
-    <div className="bg-card rounded-xl border border-border p-4 hover:shadow-md transition-shadow">
+    <div className="card-flat p-4 hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-3">
-          <span className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary font-bold text-sm">
+          <span
+            className="flex items-center justify-center w-8 h-8 rounded-full text-ac font-bold text-sm"
+            style={{ background: 'var(--ac-bg)', border: '1px solid var(--ac-bdr)' }}
+          >
             {rank}
           </span>
           <div>
-            <div className="font-medium">
+            <div className="font-medium text-tx-0">
               {r.y}年{r.m}月{r.d}日 {hourNames[r.h]}时 {gender}
             </div>
-            <div className="text-xs text-muted-foreground mt-0.5">
-              {r.jn} · {BRANCHES[r.sg]}宫命
+            <div className="text-xs text-tx-3 mt-0.5">
+              {r.jn} · {r.mg !== undefined ? `${BRANCHES[r.mg]}宫命 · ` : ''}{BRANCHES[r.sg]}宫身
             </div>
           </div>
         </div>
@@ -324,11 +366,11 @@ function SimilarCard({ result, rank }: { result: SimilarResult; rank: number }) 
       </div>
 
       {/* 详细匹配 */}
-      <div className="flex flex-wrap gap-3 text-xs text-muted-foreground mb-3">
-        <span className={details.mingGongMatch ? 'text-green-600 font-medium' : ''}>
+      <div className="flex flex-wrap gap-3 text-xs text-tx-2 mb-3">
+        <span className={details.mingGongMatch ? 'text-lu font-medium' : ''}>
           命宫{details.mingGongMatch ? '✓' : '✗'}
         </span>
-        <span className={details.wuxingJuMatch ? 'text-green-600 font-medium' : ''}>
+        <span className={details.wuxingJuMatch ? 'text-lu font-medium' : ''}>
           五行局{details.wuxingJuMatch ? '✓' : '✗'}
         </span>
         <span>
@@ -343,15 +385,13 @@ function SimilarCard({ result, rank }: { result: SimilarResult; rank: number }) 
       <div className="flex flex-wrap gap-1">
         {MAJOR_STARS.map((star, i) => {
           const branch = r.sp[i];
-          const inSamePlace = details.mingGongMatch; // highlight if star matched
           return (
             <span
               key={star}
-              className={`inline-block px-1.5 py-0.5 rounded text-[10px] ${
-                branch < 12
-                  ? 'bg-amber-50 text-amber-700 dark:bg-amber-900/20 dark:text-amber-300'
-                  : 'bg-gray-50 text-gray-400 dark:bg-gray-800/50 dark:text-gray-500'
+              className={`inline-block px-1.5 py-0.5 rounded-xs text-[10px] ${
+                branch < 12 ? 'text-ac-dim' : 'text-tx-3 bg-bg-1'
               }`}
+              style={branch < 12 ? { background: 'var(--ac-bg)' } : undefined}
             >
               {star}{branch < 12 ? `@${BRANCHES[branch]}` : ''}
             </span>

@@ -32,6 +32,7 @@ export interface CompactRecord {
   d: number;   // day
   h: number;   // hour branch
   g: number;   // gender 0=male 1=female
+  mg?: number; // mingGong branch (0-11); optional for legacy indexes
   sg: number;  // shenGong branch
   jn: string;  // wuxingJuName
   sp: number[]; // star presence: 14 values, each = palace branch (0-11) or 12=absent
@@ -112,7 +113,8 @@ export function computeSimilarity(
     starPresence: number[];
     siHua: number[];
   },
-  record: CompactRecord
+  record: CompactRecord,
+  bucketMingGongBranch?: number
 ): SearchResult {
   // 1. Star distribution: count matching positions
   let starMatch = 0;
@@ -123,8 +125,9 @@ export function computeSimilarity(
   }
   const starScore = starMatch / 14;
 
-  // 2. MingGong match
-  const mingGongMatch = queryFeatures.mingGongBranch === record.sg;
+  // 2. MingGong match (prefer record.mg; fall back to bucket's mingGongBranch for legacy indexes — never compare against shenGong record.sg)
+  const recordMingGong = record.mg ?? bucketMingGongBranch;
+  const mingGongMatch = recordMingGong !== undefined && queryFeatures.mingGongBranch === recordMingGong;
   const mingGongScore = mingGongMatch ? 1 : 0;
 
   // 3. WuxingJu match (bucket already filtered, but double check)
@@ -173,15 +176,17 @@ export function searchBucket(
     siHua: number[];
   },
   bucket: CompactRecord[],
-  topN: number = 10
+  topN: number = 10,
+  bucketMingGongBranch?: number
 ): SearchResult[] {
+  const limit = Math.max(1, Math.min(Number.isFinite(topN) && topN > 0 ? Math.floor(topN) : 10, 50));
   const results: SearchResult[] = [];
   for (const record of bucket) {
-    results.push(computeSimilarity(queryFeatures, record));
+    results.push(computeSimilarity(queryFeatures, record, bucketMingGongBranch));
   }
   // Sort by score descending
   results.sort((a, b) => b.score - a.score);
-  return results.slice(0, topN);
+  return results.slice(0, limit);
 }
 
 // ─── 工具函数 ──────────────────────────────────────────────────

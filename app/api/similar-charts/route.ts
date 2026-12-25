@@ -8,18 +8,22 @@ import * as path from 'path';
 // Module-level cache for the similarity index
 let indexCache: SimilarityIndex | null = null;
 
-function loadIndex(): SimilarityIndex {
+class IndexMissingError extends Error {}
+
+async function loadIndex(): Promise<SimilarityIndex> {
   if (indexCache) return indexCache;
 
   const filePath = path.join(process.cwd(), 'public', 'data', 'similarity-index.json');
-  if (!fs.existsSync(filePath)) {
-    throw new Error('索引文件不存在，请先运行: npx tsx scripts/build-similarity-index.ts');
+  try {
+    await fs.promises.access(filePath, fs.constants.R_OK);
+  } catch {
+    throw new IndexMissingError('索引文件不存在，请先运行: npx tsx scripts/build-similarity-index.ts');
   }
 
-  const raw = fs.readFileSync(filePath, 'utf-8');
-  indexCache = JSON.parse(raw);
-  console.log(`📂 已加载相似度索引: ${indexCache!.totalCharts.toLocaleString()} 条, ${indexCache!.bucketCount} 个桶`);
-  return indexCache!;
+  const raw = await fs.promises.readFile(filePath, 'utf-8');
+  indexCache = JSON.parse(raw) as SimilarityIndex;
+  console.log(`📂 已加载相似度索引: ${indexCache.totalCharts.toLocaleString()} 条, ${indexCache.bucketCount} 个桶`);
+  return indexCache;
 }
 
 export async function POST(request: NextRequest) {
@@ -46,17 +50,17 @@ export async function POST(request: NextRequest) {
       longitude: body.longitude,
     };
 
-    // Validate ranges
-    if (birthInfo.year < 1900 || birthInfo.year > 2100) {
+    // Validate ranges (reject NaN and non-integer inputs)
+    if (!Number.isInteger(birthInfo.year) || birthInfo.year < 1900 || birthInfo.year > 2100) {
       return NextResponse.json({ error: '出生年份超出合理范围' }, { status: 400 });
     }
-    if (birthInfo.month < 1 || birthInfo.month > 12) {
+    if (!Number.isInteger(birthInfo.month) || birthInfo.month < 1 || birthInfo.month > 12) {
       return NextResponse.json({ error: '月份必须在1-12之间' }, { status: 400 });
     }
-    if (birthInfo.day < 1 || birthInfo.day > 31) {
+    if (!Number.isInteger(birthInfo.day) || birthInfo.day < 1 || birthInfo.day > 31) {
       return NextResponse.json({ error: '日期必须在1-31之间' }, { status: 400 });
     }
-    if (birthInfo.hour < 0 || birthInfo.hour > 11) {
+    if (!Number.isInteger(birthInfo.hour) || birthInfo.hour < 0 || birthInfo.hour > 11) {
       return NextResponse.json({ error: '时辰必须在0-11之间' }, { status: 400 });
     }
 
@@ -64,7 +68,7 @@ export async function POST(request: NextRequest) {
     const chart = generateChart(birthInfo);
 
     // 2. Load the similarity index
-    const index = loadIndex();
+    const index = await loadIndex();
 
     // 3. Extract features from the generated chart
     const features = extractFeatures(chart);
@@ -84,8 +88,9 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. Search the bucket for most similar charts
-    const topN = Math.min(Number(body.topN) || 10, 50);
-    const results: SearchResult[] = searchBucket(features, bucket, topN);
+    const rawTopN = Number(body.topN);
+    const topN = Math.max(1, Math.min(Number.isFinite(rawTopN) && rawTopN > 0 ? Math.floor(rawTopN) : 10, 50));
+    const results: SearchResult[] = searchBucket(features, bucket, topN, chart.mingGongBranch);
 
     return NextResponse.json({
       chart,
@@ -103,6 +108,9 @@ export async function POST(request: NextRequest) {
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : '未知错误';
+    if (error instanceof IndexMissingError) {
+      return NextResponse.json({ error: message }, { status: 503 });
+    }
     console.error('Similar charts error:', error);
     return NextResponse.json({ error: message }, { status: 500 });
   }
