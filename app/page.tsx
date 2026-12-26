@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion';
 import StarField from '@/components/StarField';
 import { useTheme, type Theme } from '@/components/ThemeProvider';
+import FamousCharts from '@/components/home/FamousCharts';
 
 // ─── 滚动入场 wrapper ────────────────────────────────────
 function FadeIn({
@@ -125,7 +126,7 @@ const FEATURES = [
     title: '自动检测\n命盘格局',
     subtitle: '从星曜组合中发现你的命中注定',
     points: [
-      '自动识别11种经典格局：紫府同宫、杀破狼格、机月同梁、廉相格、武曲七杀等',
+      '自动识别 100+ 种古典与《全书》格局：紫府同宫、杀破狼格、机月同梁、廉相格、武曲七杀等',
       '辅弼夹命、日月夹命等特殊格局精准检测，并给出倪海厦体系下的标准解读',
       '四化入命宫迁移宫的特殊状况自动标注，提示需关注的人生议题',
       '格局按吉凶等级分层展示，让你一目了然自己命盘中的优势与挑战',
@@ -431,7 +432,7 @@ function FeatureVisual({ index, colors: c }: { index: number; colors: ReturnType
           </motion.div>
         ))}
         <div className="text-[9px] mt-2 tracking-wider text-center" style={{ color: c.textFaint }}>
-          自动识别 11 种经典格局
+          自动识别 100+ 种古典与《全书》格局
         </div>
       </div>
     );
@@ -984,6 +985,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ══ 名人命盘案例 ══════════════════════════════════ */}
+      <FamousCharts colors={c} theme={theme} />
 
       {/* ══ 合盘入口 ══════════════════════════════════════ */}
       <section className="relative z-10 px-6 md:px-10 lg:px-14 py-20">

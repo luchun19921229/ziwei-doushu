@@ -1,9 +1,8 @@
 'use client';
 import { useState } from 'react';
-import Link from 'next/link';
 import { motion } from 'framer-motion';
 import BirthForm from '@/components/BirthForm';
-import { useTheme } from '@/components/ThemeProvider';
+import SiteSubNav from '@/components/SiteSubNav';
 import type { BirthInfo, SiHua, ZiweiChart } from '@/lib/ziwei/types';
 import { BRANCHES, STEMS } from '@/lib/ziwei/constants';
 import { MAJOR_STARS } from '@/lib/ziwei/similarity';
@@ -56,7 +55,6 @@ const SIHUA_BADGE_CLASS: Record<SiHua, string> = {
 };
 
 export default function SimilarPage() {
-  const { theme, toggle } = useTheme();
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [error, setError] = useState('');
@@ -88,47 +86,9 @@ export default function SimilarPage() {
       className="min-h-screen flex flex-col"
       style={{ background: 'var(--bg-0)', color: 'var(--tx-1)' }}
     >
-      {/* 顶部导航 */}
-      <nav
-        className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
-        style={{
-          background: 'color-mix(in srgb, var(--bg-0) 90%, transparent)',
-          borderBottom: '1px solid var(--bdr)',
-        }}
-      >
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-          <Link
-            href="/"
-            className="text-base sm:text-lg font-bold tracking-wider shrink-0"
-            style={{ color: 'var(--ac)', textDecoration: 'none' }}
-          >
-            紫微命盘
-          </Link>
-          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
-            <button
-              type="button"
-              onClick={toggle}
-              aria-label={theme === 'dark' ? '切换亮色主题' : '切换暗色主题'}
-              className="px-2.5 py-1 text-xs rounded-full transition-colors shrink-0"
-              style={{
-                border: '1px solid var(--ac-bdr)',
-                background: 'var(--ac-bg)',
-                color: 'var(--ac)',
-                cursor: 'pointer',
-              }}
-            >
-              {theme === 'dark' ? '暗色' : '亮色'}
-            </button>
-            <NavLink href="/">首页</NavLink>
-            <NavLink href="/chart">排盘</NavLink>
-            <NavLink href="/heatmap">热力图</NavLink>
-            <NavLink href="/similar" active>相似搜索</NavLink>
-            <NavLink href="/patterns">格局统计</NavLink>
-          </div>
-        </div>
-      </nav>
+      <SiteSubNav current="similar" />
 
-      <main className="flex-1 pt-20 pb-16 px-4 max-w-6xl w-full mx-auto">
+      <main className="flex-1 pt-10 pb-16 px-4 max-w-6xl w-full mx-auto">
         {/* 标题 */}
         <div className="text-center mb-8">
           <h1
@@ -448,33 +408,6 @@ export default function SimilarPage() {
         <p>紫微斗数开源排盘引擎 · 六十甲子命盘特征相似度检索</p>
       </footer>
     </div>
-  );
-}
-
-function NavLink({
-  href,
-  active,
-  children,
-}: {
-  href: string;
-  active?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'page' : undefined}
-      className="px-3 py-1.5 text-xs sm:text-sm rounded-lg transition-colors shrink-0"
-      style={{
-        textDecoration: 'none',
-        background: active ? 'var(--ac-bg)' : 'transparent',
-        border: active ? '1px solid var(--ac-bdr)' : '1px solid transparent',
-        color: active ? 'var(--ac)' : 'var(--tx-2)',
-        fontWeight: active ? 600 : 400,
-      }}
-    >
-      {children}
-    </Link>
   );
 }
 

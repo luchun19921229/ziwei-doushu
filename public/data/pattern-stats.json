@@ -1,145 +1,138 @@
 {
   "totalCharts": 518400,
-  "processedAt": "2026-05-29T01:44:48.166Z",
-  "processingTimeMs": 1540007,
+  "processedAt": "2026-12-26T14:18:21.787Z",
+  "processingTimeMs": 75201,
   "patterns": [
-    {
-      "name": "府相朝垣",
-      "level": "good",
-      "description": "天府天相分守命宫三方四正，文武并济、权印双辉，主一生衣食丰足、地位崇高。古书云\"府相朝垣千钟食禄\"，常见于政界、企业管理者。",
-      "count": 129668,
-      "percentage": 25.01
-    },
     {
       "name": "杀破狼",
       "level": "good",
       "description": "七杀、破军、贪狼三星会命，开创闯荡之命格。一生变动多、不甘平凡，宜创业、军警、业务、销售。中年后才能稳定守成，年轻时易因冲动失利。",
-      "count": 129532,
-      "percentage": 24.99
+      "count": 129600,
+      "percentage": 25
+    },
+    {
+      "name": "府相朝垣",
+      "level": "excellent",
+      "description": "天府天相分守命宫三方四正，文武并济、权印双辉，主一生衣食丰足、地位崇高。古书云\"府相朝垣千钟食禄\"，常见于政界、企业管理者。",
+      "count": 129600,
+      "percentage": 25
     },
     {
       "name": "辅弼同会",
       "level": "good",
       "description": "左辅右弼同会命宫三方四正，主一生贵人不绝、人缘极佳。最宜领导岗位与团队合作型工作。倪师说「辅弼夹命，平生贵人多」——你不是单打独斗的命，要善用人际网络。",
-      "count": 115184,
+      "count": 115200,
       "percentage": 22.22
     },
     {
       "name": "昌曲同会",
       "level": "good",
       "description": "文昌文曲同会三方四正，主才华横溢、口才文笔俱佳。宜走需要表达与文采的行业，化科加持则名声大显。",
-      "count": 109316,
-      "percentage": 21.09
+      "count": 108000,
+      "percentage": 20.83
     },
     {
       "name": "魁钺同会",
       "level": "good",
       "description": "天魁天钺同会命宫三方四正，主\"天乙贵人\"加持，关键时刻总有贵人提携。倪师说「魁钺夹命，必为贵人」——遇到困难时身边会出现得力相助者，宜主动维护人脉。",
-      "count": 99330,
-      "percentage": 19.16
+      "count": 99360,
+      "percentage": 19.17
+    },
+    {
+      "name": "日月同宫",
+      "level": "good",
+      "description": "太阳太阴于丑宫同宫，阴阳平衡，文武兼备。主异性缘佳、事业顺遂、名声远播。丑宫日月同宫力量较平。",
+      "count": 89856,
+      "percentage": 17.33
     },
     {
       "name": "紫府同宫",
       "level": "good",
       "description": "紫微天府同宫但未坐命，主一生有贵人贵气依托，但本身不一定大富贵，需看会照吉煞而定。",
-      "count": 91176,
-      "percentage": 17.59
+      "count": 89856,
+      "percentage": 17.33
     },
     {
       "name": "廉贞天相格",
       "level": "neutral",
       "description": "廉贞天相同宫，印绶格局，主秉公处事、清廉之名，宜任公职、行政管理、法务、企划。怕见擎羊化忌，则反主官非。",
-      "count": 91176,
-      "percentage": 17.59
-    },
-    {
-      "name": "日月同宫",
-      "level": "good",
-      "description": "太阳太阴于未宫同宫，阴阳平衡，文武兼备。主异性缘佳、事业顺遂、名声远播。未宫日月双美尤佳。",
-      "count": 89572,
-      "percentage": 17.28
-    },
-    {
-      "name": "机月同梁三星会",
-      "level": "neutral",
-      "description": "三方四正会齐天机、太阴、天同，差天梁未会。机月同梁不全格，文质带谋，但稳定度不如四星齐。仍宜公职、教研、医疗、服务等需要积累与稳定的行业，关键看缺位星与四化的配合。",
-      "count": 86680,
-      "percentage": 16.72
+      "count": 89856,
+      "percentage": 17.33
     },
     {
       "name": "武曲七杀",
       "level": "good",
       "description": "武曲七杀同宫，将星配财星，主果决刚毅、理财能力强，适合金融、军警、创业。但忌见化忌煞星，否则凶险。一生奋斗、积财但操心。",
-      "count": 86160,
-      "percentage": 16.62
+      "count": 86400,
+      "percentage": 16.67
     },
     {
       "name": "天同天梁格",
       "level": "good",
       "description": "天同天梁同宫，福星与荫星共会，主宽厚和善、乐于助人，宜医疗、教育、宗教、社会公益。但偏温和保守，难成大富大贵之局。",
-      "count": 86160,
-      "percentage": 16.62
+      "count": 86400,
+      "percentage": 16.67
     },
     {
       "name": "巨日同宫",
-      "level": "good",
-      "description": "巨门太阳同寅宫，太阳化解巨门暗曜，主以口才、传媒、外语、专业立业。寅宫为佳，申宫力减。怕巨门化忌则官非。",
-      "count": 84488,
-      "percentage": 16.3
+      "level": "caution",
+      "description": "巨门太阳同申宫，太阳化解巨门暗曜，主以口才、传媒、外语、专业立业。寅宫为佳，申宫力减。怕巨门化忌则官非。",
+      "count": 86400,
+      "percentage": 16.67
+    },
+    {
+      "name": "机月同梁三星会",
+      "level": "neutral",
+      "description": "机月同梁需天机、太阴、天同、天梁四星齐会三方四正方为完整真格；本盘只会齐其中 3 颗（太阴、天同、天梁），缺天机未会，并非完整真格，力量减一档。文质带谋，宜公职、教研、医疗、服务等靠积累与稳定的行业，关键看缺位星与四化的配合。",
+      "count": 86400,
+      "percentage": 16.67
     },
     {
       "name": "武贪格",
-      "level": "good",
+      "level": "excellent",
       "description": "武曲贪狼会命，财星与桃花欲望星交辉，古书云\"武贪不发少年人\"——三十岁后方能厚积薄发。主中年以后大富大贵，财源由人脉、应酬、欲望管理而来，适合金融、投机、销售、娱乐业。",
-      "count": 73776,
-      "percentage": 14.23
+      "count": 73728,
+      "percentage": 14.22
     },
     {
       "name": "机月同梁",
-      "level": "excellent",
+      "level": "good",
       "description": "天机太阴天同天梁四星齐入命迁财官，文质彬彬、聪慧善谋。最适合公职、学术、文艺、医疗、服务等需稳定累积的行业，不宜大冒险大投机。",
-      "count": 64596,
-      "percentage": 12.46
+      "count": 64800,
+      "percentage": 12.5
     },
     {
       "name": "铃贪格",
       "level": "excellent",
       "description": "贪狼遇铃星三方会照，主突发横财、突如其来的机遇。古书云“贪狼遇火铃，必发横财”，但来得快去得也快，宜见好就收。",
-      "count": 57568,
-      "percentage": 11.1
+      "count": 57600,
+      "percentage": 11.11
     },
     {
       "name": "火贪格",
       "level": "excellent",
       "description": "贪狼遇火星三方会照，主突发横财、突如其来的机遇。古书云“贪狼遇火铃，必发横财”，但来得快去得也快，宜见好就收。",
-      "count": 57452,
-      "percentage": 11.08
+      "count": 57600,
+      "percentage": 11.11
     },
     {
       "name": "双禄朝垣",
       "level": "excellent",
       "description": "化禄、禄存同会命宫三方四正，财源涌动、衣食丰足。古书云\"双禄朝垣，富比陶朱\"，主一生不愁财，多有正财横财兼得。",
-      "count": 57076,
-      "percentage": 11.01
+      "count": 57168,
+      "percentage": 11.03
     },
     {
       "name": "化权入官",
       "level": "good",
-      "description": "巨门化权入官禄宫，主事业有掌控力、能担当独当一面的职位。化权代表权力与执行力——巨门化权说明你在事业上能成为决策者或核心执行者，宜走管理或技术权威路线。",
-      "count": 44406,
-      "percentage": 8.57
+      "description": "破军化权入官禄宫，主事业有掌控力、能担当独当一面的职位。化权代表权力与执行力——破军化权说明你在事业上能成为决策者或核心执行者，宜走管理或技术权威路线。",
+      "count": 44496,
+      "percentage": 8.58
     },
     {
       "name": "禄存守命",
       "level": "good",
       "description": "禄存坐命，主一生衣食无忧、财禄稳定。性格保守，善积累，但羊陀夹禄须防小人。最宜配化禄、左辅右弼方为大格。",
-      "count": 43200,
-      "percentage": 8.33
-    },
-    {
-      "name": "天马在迁",
-      "level": "neutral",
-      "description": "天马在迁移宫，主外出有利、远行得财，宜异乡发展。配化禄主异地生财，配煞星则旅途多波折。",
       "count": 43200,
       "percentage": 8.33
     },
@@ -151,165 +144,319 @@
       "percentage": 8.33
     },
     {
+      "name": "天马在迁",
+      "level": "neutral",
+      "description": "天马在迁移宫，主外出有利、远行得财，宜异乡发展。配化禄主异地生财，配煞星则旅途多波折。",
+      "count": 43200,
+      "percentage": 8.33
+    },
+    {
       "name": "化禄入财",
       "level": "good",
-      "description": "破军化禄入财帛宫，主财源畅通、收入稳定。倪师讲化禄是「正财」象征——这个化禄星所代表的能力（破军的核心特质）是你赚钱的主轴。配禄存或天马则财源更广。",
-      "count": 41992,
-      "percentage": 8.1
+      "description": "廉贞化禄入财帛宫，主财源畅通、收入稳定。倪师讲化禄是「正财」象征——这个化禄星所代表的能力（廉贞的核心特质）是你赚钱的主轴。配禄存或天马则财源更广。",
+      "count": 41904,
+      "percentage": 8.08
     },
     {
       "name": "廉杀羊",
       "level": "caution",
-      "description": "廉贞、七杀、擎羊三星会照命宫三方，古书警示之凶格。主血光、官非、意外。本命有此格不必惊慌，但流年大限再触发时需特别谨慎驾驶、避免冲突、注意手术风险。",
-      "count": 37956,
-      "percentage": 7.32
+      "description": "廉贞、七杀、擎羊三星会照命宫三方，传统论述中标记为需要特别关注的组合。此格在大限流年触发时提醒保持谨慎态度：驾驶安全、人际和平、医疗决策需理性——强调主动管理而非消极宿命。",
+      "count": 37872,
+      "percentage": 7.31
     },
     {
       "name": "禄存守身",
       "level": "good",
       "description": "禄存入身宫，主中年后财源稳定、得禄自享。倪师说「禄存入身，财气近身」——配偶或事业方向能带来稳定财禄。",
-      "count": 35968,
+      "count": 36000,
       "percentage": 6.94
     },
     {
       "name": "紫微入命",
       "level": "caution",
       "description": "紫微独坐命宫，帝王之星，自尊心强、有领导魅力。但紫微最忌\"在野孤君\"——若无左右辅弼相会，反成孤高自傲、易招毁谤。",
-      "count": 35616,
-      "percentage": 6.87
+      "count": 35712,
+      "percentage": 6.89
     },
     {
       "name": "科权双会",
       "level": "good",
       "description": "化科 + 化权 同会三方四正，主名权双美——既有学识/名声（科），又有掌控力（权），宜走\"专业权威\"路线（如医生、律师、教授、技术骨干），名利双收且根基扎实。",
-      "count": 32808,
-      "percentage": 6.33
+      "count": 32976,
+      "percentage": 6.36
+    },
+    {
+      "name": "坐贵向贵",
+      "level": "excellent",
+      "description": "原书第9条：「谓魁钺在命迭相坐拱是也」",
+      "count": 25920,
+      "percentage": 5
     },
     {
       "name": "化科入命",
       "level": "good",
-      "description": "太阴化科入命宫，主名声、文书、学术运。倪师讲化科是「贵人星」——太阴化科带来的是被人看重的特质，宜从事文书、教育、研究、咨询、文创等“以名取利”的方向。",
-      "count": 25702,
-      "percentage": 4.96
+      "description": "武曲化科入命宫，主名声、文书、学术运。倪师讲化科是「贵人星」——武曲化科带来的是被人看重的特质，宜从事文书、教育、研究、咨询、文创等“以名取利”的方向。",
+      "count": 25776,
+      "percentage": 4.97
     },
     {
       "name": "三奇加会",
       "level": "excellent",
       "description": "化禄、化权、化科三吉化齐会命宫三方四正，号称\"三奇加会\"。主一生功名、财富、贵人三全，是紫微斗数最高吉格之一。",
-      "count": 25378,
-      "percentage": 4.9
+      "count": 25488,
+      "percentage": 4.92
+    },
+    {
+      "name": "科权禄拱",
+      "level": "excellent",
+      "description": "原书第16条：「见前批注。科权禄三化会命三方」",
+      "count": 25488,
+      "percentage": 4.92
     },
     {
       "name": "化科入身",
       "level": "good",
-      "description": "太阴化科入身宫，主名声、文书、学术运。倪师讲化科是「贵人星」——太阴化科带来的是被人看重的特质，宜从事文书、教育、研究、咨询、文创等“以名取利”的方向。",
-      "count": 21546,
-      "percentage": 4.16
+      "description": "武曲化科入身宫，主名声、文书、学术运。倪师讲化科是「贵人星」——武曲化科带来的是被人看重的特质，宜从事文书、教育、研究、咨询、文创等“以名取利”的方向。",
+      "count": 21624,
+      "percentage": 4.17
     },
     {
       "name": "巨火羊",
       "level": "caution",
-      "description": "巨门、火星、擎羊三星会照，古书云\"巨火羊，终身缢死\"——古时凶格。现代理解为：易因口舌、激烈冲突而招大祸。需修身养性、慎言慎行，避免极端情绪。",
-      "count": 18826,
-      "percentage": 3.63
+      "description": "巨门、火星、擎羊三星会照，传统古籍记载此格为需要警惕之组合（古文\"终身缢死\"为宿命论表述，今已不适用）。现代理解为：此组合象征直言易触发冲突、情绪激烈时需要自我觉察。修养方向是：练习温和表达、主动化解对立、培养情绪管理。",
+      "count": 18912,
+      "percentage": 3.65
+    },
+    {
+      "name": "日月藏辉",
+      "level": "caution",
+      "description": "原书第4条：「日月反背又逢巨暗是也」〔存疑格：注文歧义，按最通行读法判定〕",
+      "count": 17280,
+      "percentage": 3.33
     },
     {
       "name": "魁钺夹命",
       "level": "good",
       "description": "天魁天钺夹命，男称天乙、女称玉堂，一生贵人提携。考试、求职、关键时刻常有意外贵人相助。",
-      "count": 17292,
-      "percentage": 3.34
+      "count": 17280,
+      "percentage": 3.33
     },
     {
-      "name": "昌曲夹命",
+      "name": "七杀朝斗",
       "level": "excellent",
-      "description": "文昌文曲夹命宫，主聪明俊秀、文采斐然，宜走文教、学术、艺术、写作。古书云\"昌曲夹命主科甲\"，最利考运。",
-      "count": 14396,
+      "description": "原书第11条：「见前批注。〈骨髓赋〉：「七杀朝斗，爵禄荣昌」」",
+      "count": 14976,
+      "percentage": 2.89
+    },
+    {
+      "name": "日月夹命",
+      "level": "excellent",
+      "description": "原书第1条：「不坐空亡，遇逢本宫有吉星是也」",
+      "count": 14400,
+      "percentage": 2.78
+    },
+    {
+      "name": "日月夹财",
+      "level": "good",
+      "description": "原书第2条：「武守命，日月来夹是也，财帛宫亦然」",
+      "count": 14400,
+      "percentage": 2.78
+    },
+    {
+      "name": "财与囚仇",
+      "level": "caution",
+      "description": "原书第5条：「武贞同守身命是也」",
+      "count": 14400,
       "percentage": 2.78
     },
     {
       "name": "辅弼夹命",
       "level": "excellent",
-      "description": "左辅右弼夹命，一生贵人不断、逢凶化吉。适合走仕途、大企业管理，有贵人提携之命。古书云\"左辅右弼，终身福厚\"。",
-      "count": 14364,
-      "percentage": 2.77
+      "description": "左辅右弼夹命，传统论述认为此格象征贵人相助与福厚特质。适合走仕途、大企业管理等能发挥组织才能的方向。古书云\"左辅右弼，终身福厚\"——强调此格在组织协调中的优势。",
+      "count": 14400,
+      "percentage": 2.78
     },
     {
-      "name": "日月夹命",
+      "name": "昌曲夹命",
       "level": "excellent",
-      "description": "太阳太阴分居命宫两侧夹照，光明磊落，一生贵人相助，事业蓬勃。男主官贵，女主旺夫兴家。日月须不落陷方为真夹。",
-      "count": 14356,
-      "percentage": 2.77
+      "description": "文昌文曲夹命宫，主聪明俊秀、文采斐然，宜走文教、学术、艺术、写作。古书云\"昌曲夹命主科甲\"，最利考运。",
+      "count": 14400,
+      "percentage": 2.78
     },
     {
       "name": "空劫夹命",
       "level": "caution",
       "description": "地空地劫夹命，主财来财去、思想脱俗、易遁入宗教哲学。古书云\"空劫夹命，财不聚\"。宜技艺、宗教、研究等不重物质之业。",
-      "count": 13964,
-      "percentage": 2.69
+      "count": 14400,
+      "percentage": 2.78
+    },
+    {
+      "name": "马落空亡",
+      "level": "caution",
+      "description": "原书第3条：「马既落亡，虽禄冲会无用，主奔波」〔存疑格：注文歧义，按最通行读法判定〕",
+      "count": 13680,
+      "percentage": 2.64
+    },
+    {
+      "name": "生不逢时",
+      "level": "caution",
+      "description": "原书第1条：「命坐空亡逢廉贞是也」",
+      "count": 12720,
+      "percentage": 2.45
     },
     {
       "name": "阳梁昌禄",
       "level": "good",
       "description": "太阳、天梁、文昌、禄存四星齐会命宫三方，号称\"科举之星\"，主清贵显达、考运极佳，宜走学术、文教、研究、专业认证之路，一生功名易就。",
-      "count": 12882,
-      "percentage": 2.48
+      "count": 12672,
+      "percentage": 2.44
+    },
+    {
+      "name": "辅弼拱主",
+      "level": "excellent",
+      "description": "原书第5条：「紫微守命，二星来拱是也，夹之亦然」",
+      "count": 10800,
+      "percentage": 2.08
     },
     {
       "name": "火铃夹命",
       "level": "caution",
       "description": "火星铃星分居命宫前后两宫夹命，主性急、易冲动、突发意外或纠纷。需培养耐性、避免冲动决策。",
-      "count": 10812,
-      "percentage": 2.09
+      "count": 10800,
+      "percentage": 2.08
     },
     {
       "name": "君臣庆会",
       "level": "excellent",
       "description": "紫微入命，左辅右弼同会，帝王得贤臣辅佐，主大富大贵、统御之命。一生贵人不绝，宜走政商高位、跨界领袖之途。",
-      "count": 9592,
+      "count": 9600,
       "percentage": 1.85
+    },
+    {
+      "name": "君子在野",
+      "level": "caution",
+      "description": "原书第7条：「谓四杀守身命而言临陷地是也」〔存疑格：注文歧义，按最通行读法判定〕",
+      "count": 9360,
+      "percentage": 1.81
     },
     {
       "name": "铃昌陀武",
       "level": "caution",
-      "description": "铃星、文昌、陀罗、武曲四星齐会，古书云\"铃昌陀武，限至投河\"——古时大凶格。本命有此组合本身不必恐慌，但流年大限触发时需高度警觉重大决策、情绪起伏、水边活动。",
-      "count": 9428,
-      "percentage": 1.82
+      "description": "铃星、文昌、陀罗、武曲四星齐会，传统古籍记载此为需要特别关注之组合（古文\"限至投河\"为宿命论表述，非现代理解）。现代建议为：此组合在大限流年触发时，提醒理性处理重大决策、关注情绪波动、维持生活的稳定性——强调主动管理而非消极等待。",
+      "count": 9336,
+      "percentage": 1.8
+    },
+    {
+      "name": "日出扶桑",
+      "level": "excellent",
+      "description": "原书第2条：「日在卯守命是也，守官禄宫亦然」",
+      "count": 9216,
+      "percentage": 1.78
+    },
+    {
+      "name": "羊刃入庙",
+      "level": "excellent",
+      "description": "原书第23条：「辰戌丑未守命遇吉是也」",
+      "count": 8808,
+      "percentage": 1.7
     },
     {
       "name": "马头带箭",
       "level": "caution",
-      "description": "擎羊于午宫坐命，号\"马头带箭\"。古书云\"威镇边疆\"——主刚毅果决、有冲杀之力，宜军警武职、运动员、外科医师。但同时主危险与意外，需配合杀破狼或贵人方为大格，否则反主血光。",
-      "count": 8724,
-      "percentage": 1.68
+      "description": "擎羊于午宫坐命，号\"马头带箭\"，古书云\"威镇边疆\"。此格象征果决行动力与竞争精神，适合需要执行力与果敢决策的职业方向。传统论述同时提醒此格需要配合吉利星曜才能最优发挥——强调组合影响而非单星独论。",
+      "count": 8640,
+      "percentage": 1.67
+    },
+    {
+      "name": "日月照璧",
+      "level": "good",
+      "description": "原书第5条：「日月临田宅宫是也，喜居墓库」",
+      "count": 7488,
+      "percentage": 1.44
+    },
+    {
+      "name": "紫府朝垣",
+      "level": "excellent",
+      "description": "原书第20条：「见前批注。命坐寅申，紫府同宫」",
+      "count": 7488,
+      "percentage": 1.44
+    },
+    {
+      "name": "日月同临",
+      "level": "excellent",
+      "description": "原书第14条：「见前批注。日月同宫守命」",
+      "count": 7488,
+      "percentage": 1.44
+    },
+    {
+      "name": "一生孤贫",
+      "level": "caution",
+      "description": "原书第6条：「谓破守命星陷地是也」",
+      "count": 7200,
+      "percentage": 1.39
     },
     {
       "name": "石中隐玉",
-      "level": "excellent",
+      "level": "caution",
       "description": "巨门坐命子午，外表平凡而内蕴才学。早年默默无闻、中年方显贵气，宜走专业、研究、口才、传媒。需有禄权或文昌相助方能\"凿石见玉\"。",
-      "count": 7184,
+      "count": 7200,
+      "percentage": 1.39
+    },
+    {
+      "name": "刑囚夹印",
+      "level": "excellent",
+      "description": "原书第15条：「天刑廉贞同临身命，主武勇之人」",
+      "count": 7200,
       "percentage": 1.39
     },
     {
       "name": "昌曲坐命",
       "level": "good",
       "description": "文昌文曲同入命宫，主聪明俊秀、文采斐然，宜文学、教育、写作、咨询。最忌化忌——昌曲化忌主文书契约暗亏。",
-      "count": 7020,
-      "percentage": 1.35
+      "count": 7200,
+      "percentage": 1.39
+    },
+    {
+      "name": "日月并明",
+      "level": "excellent",
+      "description": "原书第12条：「见前批注。通行解：太阳在巳、太阴在酉，命坐巳或酉」〔存疑格：注文歧义，按最通行读法判定〕",
+      "count": 6336,
+      "percentage": 1.22
+    },
+    {
+      "name": "明珠出海",
+      "level": "excellent",
+      "description": "原书第13条：「见前批注。命未空宫，对宫丑日月同度拱照」",
+      "count": 4896,
+      "percentage": 0.94
+    },
+    {
+      "name": "巨机居卯",
+      "level": "excellent",
+      "description": "原书第24条：「见前批注。巨门天机同宫卯守命」",
+      "count": 4896,
+      "percentage": 0.94
     },
     {
       "name": "天机化禄入命",
       "level": "good",
       "description": "天机化禄坐命，主生财顺利、人缘佳、机缘多。",
-      "count": 4954,
-      "percentage": 0.96
+      "count": 4896,
+      "percentage": 0.94
     },
     {
       "name": "贪狼化禄入命",
       "level": "good",
       "description": "贪狼化禄坐命，主生财顺利、人缘佳、机缘多。贪狼化禄属人脉财、桃花财。",
-      "count": 4950,
-      "percentage": 0.95
+      "count": 4896,
+      "percentage": 0.94
+    },
+    {
+      "name": "巨门化禄入命",
+      "level": "good",
+      "description": "巨门化禄坐命，主生财顺利、人缘佳、机缘多。",
+      "count": 4896,
+      "percentage": 0.94
     },
     {
       "name": "贪狼化忌入命",
@@ -319,259 +466,329 @@
       "percentage": 0.94
     },
     {
-      "name": "巨门化禄入命",
-      "level": "good",
-      "description": "巨门化禄坐命，主生财顺利、人缘佳、机缘多。",
-      "count": 4894,
-      "percentage": 0.94
-    },
-    {
-      "name": "明珠出海",
-      "level": "good",
-      "description": "命未空宫，对宫丑宫日月同辉拱照，号\"明珠出海\"。主出生平凡、后天努力出头，宜远赴他乡、学术研究或大公司高位，主大富大贵。",
-      "count": 4858,
-      "percentage": 0.94
-    },
-    {
       "name": "天机化忌入命",
       "level": "caution",
       "description": "天机化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
-      "count": 4822,
-      "percentage": 0.93
+      "count": 4752,
+      "percentage": 0.92
     },
     {
       "name": "太阳化禄入命",
       "level": "good",
       "description": "太阳化禄坐命，主生财顺利、人缘佳、机缘多。",
-      "count": 4802,
-      "percentage": 0.93
+      "count": 4752,
+      "percentage": 0.92
     },
     {
       "name": "天梁化禄入命",
       "level": "good",
       "description": "天梁化禄坐命，主生财顺利、人缘佳、机缘多。",
-      "count": 4746,
+      "count": 4752,
       "percentage": 0.92
+    },
+    {
+      "name": "月落亥宫",
+      "level": "excellent",
+      "description": "原书第3条：「月在亥守命是也，又名月朗天门」",
+      "count": 4608,
+      "percentage": 0.89
     },
     {
       "name": "太阴化忌入迁",
       "level": "caution",
       "description": "太阴化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 4672,
-      "percentage": 0.9
-    },
-    {
-      "name": "太阴化禄入命",
-      "level": "good",
-      "description": "太阴化禄坐命，主生财顺利、人缘佳、机缘多。太阴化禄属阴财、不动产。",
-      "count": 4668,
-      "percentage": 0.9
+      "count": 4608,
+      "percentage": 0.89
     },
     {
       "name": "廉贞化忌入命",
       "level": "caution",
       "description": "廉贞化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
-      "count": 4662,
-      "percentage": 0.9
+      "count": 4608,
+      "percentage": 0.89
     },
     {
-      "name": "羊陀夹忌",
-      "level": "caution",
-      "description": "化忌坐命，左右擎羊陀罗夹命，古书云\"羊陀夹忌为败局\"，主一生劳碌奔波、坎坷不顺、身心俱疲。需以德行修养与积极做事化解，凡事谨慎为上。",
-      "count": 4544,
-      "percentage": 0.88
-    },
-    {
-      "name": "巨门化忌入命",
-      "level": "caution",
-      "description": "巨门化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
-      "count": 4526,
-      "percentage": 0.87
-    },
-    {
-      "name": "太阳化忌入迁",
-      "level": "caution",
-      "description": "太阳化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 4522,
-      "percentage": 0.87
-    },
-    {
-      "name": "天同化禄入命",
+      "name": "太阴化禄入命",
       "level": "good",
-      "description": "天同化禄坐命，主生财顺利、人缘佳、机缘多。",
-      "count": 4504,
-      "percentage": 0.87
-    },
-    {
-      "name": "武曲化忌入命",
-      "level": "caution",
-      "description": "武曲化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
-      "count": 4376,
-      "percentage": 0.84
-    },
-    {
-      "name": "太阴化忌入命",
-      "level": "caution",
-      "description": "太阴化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
-      "count": 4368,
-      "percentage": 0.84
+      "description": "太阴化禄坐命，主生财顺利、人缘佳、机缘多。太阴化禄属阴财、不动产。",
+      "count": 4608,
+      "percentage": 0.89
     },
     {
       "name": "太阳化忌入命",
       "level": "caution",
       "description": "太阳化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
-      "count": 4330,
-      "percentage": 0.84
+      "count": 4464,
+      "percentage": 0.86
+    },
+    {
+      "name": "太阳化忌入迁",
+      "level": "caution",
+      "description": "太阳化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
+      "count": 4464,
+      "percentage": 0.86
+    },
+    {
+      "name": "羊陀夹忌",
+      "level": "caution",
+      "description": "化忌坐命，左右擎羊陀罗夹命，古书云\"羊陀夹忌为败局\"，主一生劳碌奔波、坎坷不顺、身心俱疲。需以德行修养与积极做事化解，凡事谨慎为上。",
+      "count": 4464,
+      "percentage": 0.86
+    },
+    {
+      "name": "太阴化忌入命",
+      "level": "caution",
+      "description": "太阴化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
+      "count": 4464,
+      "percentage": 0.86
+    },
+    {
+      "name": "天同化禄入命",
+      "level": "good",
+      "description": "天同化禄坐命，主生财顺利、人缘佳、机缘多。",
+      "count": 4464,
+      "percentage": 0.86
+    },
+    {
+      "name": "巨门化忌入命",
+      "level": "caution",
+      "description": "巨门化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
+      "count": 4464,
+      "percentage": 0.86
     },
     {
       "name": "廉贞化禄入命",
       "level": "good",
       "description": "廉贞化禄坐命，主生财顺利、人缘佳、机缘多。",
-      "count": 4322,
+      "count": 4320,
+      "percentage": 0.83
+    },
+    {
+      "name": "月生沧海",
+      "level": "excellent",
+      "description": "原书第4条：「月在子宫守田宅是也」",
+      "count": 4320,
+      "percentage": 0.83
+    },
+    {
+      "name": "天同化忌入命",
+      "level": "caution",
+      "description": "天同化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
+      "count": 4320,
+      "percentage": 0.83
+    },
+    {
+      "name": "武曲化忌入命",
+      "level": "caution",
+      "description": "武曲化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
+      "count": 4320,
+      "percentage": 0.83
+    },
+    {
+      "name": "贪狼化忌入迁",
+      "level": "caution",
+      "description": "贪狼化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
+      "count": 4320,
       "percentage": 0.83
     },
     {
       "name": "天同化忌入迁",
       "level": "caution",
       "description": "天同化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 4224,
+      "count": 4176,
+      "percentage": 0.81
+    },
+    {
+      "name": "武曲化忌入迁",
+      "level": "caution",
+      "description": "武曲化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
+      "count": 4176,
       "percentage": 0.81
     },
     {
       "name": "破军化禄入命",
       "level": "good",
       "description": "破军化禄坐命，主生财顺利、人缘佳、机缘多。",
-      "count": 4168,
-      "percentage": 0.8
-    },
-    {
-      "name": "天同化忌入命",
-      "level": "caution",
-      "description": "天同化忌坐命宫，需留意自身固执、心理障碍或健康隐患，凡事退一步思考。化忌不一定坏，代表此星能量需要特别关注。",
-      "count": 4168,
-      "percentage": 0.8
-    },
-    {
-      "name": "贪狼化忌入迁",
-      "level": "caution",
-      "description": "贪狼化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 4166,
-      "percentage": 0.8
-    },
-    {
-      "name": "武曲化忌入迁",
-      "level": "caution",
-      "description": "武曲化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 4034,
-      "percentage": 0.78
-    },
-    {
-      "name": "天机化忌入迁",
-      "level": "caution",
-      "description": "天机化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 3994,
-      "percentage": 0.77
+      "count": 4176,
+      "percentage": 0.81
     },
     {
       "name": "武曲化禄入命",
       "level": "good",
       "description": "武曲化禄坐命，主生财顺利、人缘佳、机缘多。武曲化禄属正财，宜实业、金融。",
-      "count": 3940,
-      "percentage": 0.76
+      "count": 4032,
+      "percentage": 0.78
+    },
+    {
+      "name": "明禄暗禄",
+      "level": "excellent",
+      "description": "原书第25条：「见前批注。禄存守命（明），对宫化禄（暗）」",
+      "count": 3888,
+      "percentage": 0.75
     },
     {
       "name": "巨门化忌入迁",
       "level": "caution",
       "description": "巨门化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 3876,
+      "count": 3888,
       "percentage": 0.75
+    },
+    {
+      "name": "天机化忌入迁",
+      "level": "caution",
+      "description": "天机化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
+      "count": 3888,
+      "percentage": 0.75
+    },
+    {
+      "name": "武曲守垣",
+      "level": "excellent",
+      "description": "原书第18条：「武守命卯宫是也，余不是」",
+      "count": 3744,
+      "percentage": 0.72
     },
     {
       "name": "廉贞化忌入迁",
       "level": "caution",
       "description": "廉贞化忌坐迁移宫，外出、远行、人际关系易有波折，宜守不宜动。",
-      "count": 3824,
-      "percentage": 0.74
+      "count": 3744,
+      "percentage": 0.72
+    },
+    {
+      "name": "科明暗禄",
+      "level": "excellent",
+      "description": "原书第26条：「见前批注（所指赋句不明，通行注家有二解）」〔存疑格：注文歧义，按最通行读法判定〕",
+      "count": 3168,
+      "percentage": 0.61
+    },
+    {
+      "name": "金灿光辉",
+      "level": "good",
+      "description": "原书第6条：「太阳单守，命在午宫是也」",
+      "count": 2880,
+      "percentage": 0.56
+    },
+    {
+      "name": "权禄生逢",
+      "level": "excellent",
+      "description": "原书第22条：「二星守命庙旺是也，陷不是」",
+      "count": 2592,
+      "percentage": 0.5
+    },
+    {
+      "name": "禄马佩印",
+      "level": "excellent",
+      "description": "原书第8条：「马前有禄，印星同宫是也」",
+      "count": 1512,
+      "percentage": 0.29
+    },
+    {
+      "name": "财禄夹马",
+      "level": "good",
+      "description": "原书第3条：「马守命，武禄来夹是也，逢生旺尤妙」",
+      "count": 648,
+      "percentage": 0.13
+    },
+    {
+      "name": "禄逢两杀",
+      "level": "caution",
+      "description": "原书第2条：「禄坐空亡又逢空劫杀星是也」",
+      "count": 614,
+      "percentage": 0.12
+    },
+    {
+      "name": "两重华盖",
+      "level": "caution",
+      "description": "原书第8条：「谓禄存化禄坐命遇空劫是也」",
+      "count": 444,
+      "percentage": 0.09
+    },
+    {
+      "name": "贪火相逢",
+      "level": "excellent",
+      "description": "原书第17条：「谓二星守命同居庙旺是也」",
+      "count": 432,
+      "percentage": 0.08
     }
   ],
   "levelCounts": {
-    "excellent": 321962,
-    "good": 1427984,
-    "neutral": 264256,
-    "caution": 209330
+    "excellent": 611760,
+    "good": 1223808,
+    "neutral": 262656,
+    "caution": 378986
   },
-  "chartsWithPatterns": 514258,
-  "avgPatternsPerChart": 4.29,
+  "chartsWithPatterns": 517062,
+  "avgPatternsPerChart": 4.78,
   "top10": [
-    {
-      "name": "府相朝垣",
-      "level": "good",
-      "description": "天府天相分守命宫三方四正，文武并济、权印双辉，主一生衣食丰足、地位崇高。古书云\"府相朝垣千钟食禄\"，常见于政界、企业管理者。",
-      "count": 129668,
-      "percentage": 25.01
-    },
     {
       "name": "杀破狼",
       "level": "good",
       "description": "七杀、破军、贪狼三星会命，开创闯荡之命格。一生变动多、不甘平凡，宜创业、军警、业务、销售。中年后才能稳定守成，年轻时易因冲动失利。",
-      "count": 129532,
-      "percentage": 24.99
+      "count": 129600,
+      "percentage": 25
+    },
+    {
+      "name": "府相朝垣",
+      "level": "excellent",
+      "description": "天府天相分守命宫三方四正，文武并济、权印双辉，主一生衣食丰足、地位崇高。古书云\"府相朝垣千钟食禄\"，常见于政界、企业管理者。",
+      "count": 129600,
+      "percentage": 25
     },
     {
       "name": "辅弼同会",
       "level": "good",
       "description": "左辅右弼同会命宫三方四正，主一生贵人不绝、人缘极佳。最宜领导岗位与团队合作型工作。倪师说「辅弼夹命，平生贵人多」——你不是单打独斗的命，要善用人际网络。",
-      "count": 115184,
+      "count": 115200,
       "percentage": 22.22
     },
     {
       "name": "昌曲同会",
       "level": "good",
       "description": "文昌文曲同会三方四正，主才华横溢、口才文笔俱佳。宜走需要表达与文采的行业，化科加持则名声大显。",
-      "count": 109316,
-      "percentage": 21.09
+      "count": 108000,
+      "percentage": 20.83
     },
     {
       "name": "魁钺同会",
       "level": "good",
       "description": "天魁天钺同会命宫三方四正，主\"天乙贵人\"加持，关键时刻总有贵人提携。倪师说「魁钺夹命，必为贵人」——遇到困难时身边会出现得力相助者，宜主动维护人脉。",
-      "count": 99330,
-      "percentage": 19.16
+      "count": 99360,
+      "percentage": 19.17
+    },
+    {
+      "name": "日月同宫",
+      "level": "good",
+      "description": "太阳太阴于丑宫同宫，阴阳平衡，文武兼备。主异性缘佳、事业顺遂、名声远播。丑宫日月同宫力量较平。",
+      "count": 89856,
+      "percentage": 17.33
     },
     {
       "name": "紫府同宫",
       "level": "good",
       "description": "紫微天府同宫但未坐命，主一生有贵人贵气依托，但本身不一定大富贵，需看会照吉煞而定。",
-      "count": 91176,
-      "percentage": 17.59
+      "count": 89856,
+      "percentage": 17.33
     },
     {
       "name": "廉贞天相格",
       "level": "neutral",
       "description": "廉贞天相同宫，印绶格局，主秉公处事、清廉之名，宜任公职、行政管理、法务、企划。怕见擎羊化忌，则反主官非。",
-      "count": 91176,
-      "percentage": 17.59
-    },
-    {
-      "name": "日月同宫",
-      "level": "good",
-      "description": "太阳太阴于未宫同宫，阴阳平衡，文武兼备。主异性缘佳、事业顺遂、名声远播。未宫日月双美尤佳。",
-      "count": 89572,
-      "percentage": 17.28
-    },
-    {
-      "name": "机月同梁三星会",
-      "level": "neutral",
-      "description": "三方四正会齐天机、太阴、天同，差天梁未会。机月同梁不全格，文质带谋，但稳定度不如四星齐。仍宜公职、教研、医疗、服务等需要积累与稳定的行业，关键看缺位星与四化的配合。",
-      "count": 86680,
-      "percentage": 16.72
+      "count": 89856,
+      "percentage": 17.33
     },
     {
       "name": "武曲七杀",
       "level": "good",
       "description": "武曲七杀同宫，将星配财星，主果决刚毅、理财能力强，适合金融、军警、创业。但忌见化忌煞星，否则凶险。一生奋斗、积财但操心。",
-      "count": 86160,
-      "percentage": 16.62
+      "count": 86400,
+      "percentage": 16.67
+    },
+    {
+      "name": "天同天梁格",
+      "level": "good",
+      "description": "天同天梁同宫，福星与荫星共会，主宽厚和善、乐于助人，宜医疗、教育、宗教、社会公益。但偏温和保守，难成大富大贵之局。",
+      "count": 86400,
+      "percentage": 16.67
     }
   ]
 }

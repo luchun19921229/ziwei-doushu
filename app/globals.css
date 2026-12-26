@@ -58,6 +58,18 @@
   --r-lg:  16px;
   --r-xl:  24px;
   --r-pill:999px;
+
+  /* 兼容排盘工作台组件 token（自动跟随亮/暗模式 2.0 变量） */
+  --t-bg:         var(--bg-0);
+  --t-surface:    var(--bg-1);
+  --t-card:       var(--bg-card);
+  --t-border:     var(--bdr-med);
+  --t-border-acc: var(--ac-bdr);
+  --t-gold:       var(--ac);
+  --t-text:       var(--tx-0);
+  --t-text1:      var(--tx-1);
+  --t-text2:      var(--tx-2);
+  --t-faint:      var(--tx-3);
 }
 
 /* ─── 暗色模式 Token 覆盖 ──────────────────────────────── */
@@ -150,6 +162,15 @@ body {
   background: var(--bg-1);
   border: 1px solid var(--bdr);
   border-radius: var(--r-md);
+}
+.card-glass {
+  background: var(--bg-card);
+  border: 1px solid var(--bdr);
+  box-shadow: var(--sh-sm);
+}
+.card-inner {
+  background: var(--bg-1);
+  border: 1px solid var(--bdr);
 }
 
 /* 深色区块 */
