@@ -486,7 +486,7 @@ export default function HomePage() {
           style={{ color: c.goldSolid }}>
           紫微命盘
         </div>
-        <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 flex-wrap justify-end sm:flex-nowrap sm:shrink-0">
           <ThemeToggle />
           <motion.button
             whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}

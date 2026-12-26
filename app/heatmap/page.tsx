@@ -185,11 +185,14 @@ export default function HeatmapPage() {
             </div>
 
             {/* Responsive Accessible Table Wrapper */}
+            <p className="mb-2 text-xs sm:hidden" style={{ color: 'var(--tx-3)' }}>
+              左右滑动查看完整热力图 →
+            </p>
             <div
               tabIndex={0}
               role="region"
               aria-labelledby="heatmap-table-caption"
-              className="overflow-x-auto rounded-xl p-3 sm:p-4"
+              className="w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-xl p-3 sm:p-4"
               style={{
                 background: 'var(--bg-card)',
                 border: '1px solid var(--bdr)',

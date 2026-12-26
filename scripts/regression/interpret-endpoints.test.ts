@@ -11,6 +11,8 @@ import { readFileSync } from 'node:fs';
 import { NextRequest } from 'next/server';
 import { POST as interpretPost } from '../../app/api/interpret/route';
 import { POST as hemingPost } from '../../app/api/heming/route';
+import { POST as generatePost } from '../../app/api/generate/route';
+import { getAllKnowledgeRoutes, getKnowledge } from '../../lib/seo/knowledge';
 import { generateChart } from '../../lib/ziwei/algorithm';
 import { resolveAiProviderConfig } from '../../lib/ziwei/interpret-engine';
 
@@ -130,7 +132,33 @@ async function main() {
       assert.equal(heatmap.starTotal[star], 518400, `${star} 总落宫数应守恒为 518,400`);
     }
 
-    console.log(`✅ 单盘/合盘 SSE 解读接口与统计数据守恒回归通过（${patternStats.patterns.length} 种格局）`);
+    // 4. /api/generate 起盘接口与 /knowledge 公开静态路由回归
+    const genOk = await generatePost(
+      new Request('http://localhost/api/generate', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ year: 2048, month: 2, day: 29, hour: 0, gender: 'female' }),
+      }),
+    );
+    assert.equal(genOk.status, 200);
+    const genChart = await genOk.json();
+    assert.equal(genChart.palaces?.length, 12);
+
+    const genBad = await generatePost(
+      new Request('http://localhost/api/generate', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ year: 2025, month: 2, day: 29, hour: 0, gender: 'male' }),
+      }),
+    );
+    assert.equal(genBad.status, 400);
+
+    const knowledgeRoutes = getAllKnowledgeRoutes();
+    assert.equal(knowledgeRoutes.length, 28, '14 主星 × (命宫总览 + 感情婚姻) 应生成 28 条有效静态路由');
+    assert.ok(getKnowledge('紫微', 'overview').exists);
+    assert.ok(getKnowledge('紫微', 'love').exists);
+
+    console.log(`✅ 起盘/解读/合盘接口、知识库路由与统计数据守恒回归通过（${patternStats.patterns.length} 种格局）`);
   } finally {
     if (savedDeepseek !== undefined) process.env.DEEPSEEK_API_KEY = savedDeepseek;
     if (savedMimo !== undefined) process.env.MIMO_API_KEY = savedMimo;
