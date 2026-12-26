@@ -75,46 +75,46 @@ export default function SimilarPage() {
       <nav
         className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
         style={{
-          background: 'color-mix(in srgb, var(--bg-0) 88%, transparent)',
+          background: 'var(--bg-0)',
           borderBottom: '1px solid var(--bdr)',
         }}
       >
         <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-          <button onClick={() => router.push('/')} className="text-lg font-bold text-tx-0 whitespace-nowrap">
+          <button onClick={() => router.push('/')} className="text-lg font-bold text-[var(--tx-0)] whitespace-nowrap">
             紫微命盘
           </button>
-          <div className="flex gap-2 overflow-x-auto">
+          <div className="flex gap-2">
             <button
               onClick={() => router.push('/')}
-              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              className="hidden sm:block px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
               style={{ border: '1px solid var(--bdr)' }}
             >
               首页
             </button>
             <button
               onClick={() => router.push('/chart')}
-              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              className="px-2 sm:px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
               style={{ border: '1px solid var(--bdr)' }}
             >
               排盘
             </button>
             <button
               onClick={() => router.push('/heatmap')}
-              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              className="hidden sm:block px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
               style={{ border: '1px solid var(--bdr)' }}
             >
               热力图
             </button>
             <button
               onClick={() => router.push('/patterns')}
-              className="px-3 py-1.5 text-sm rounded-sm text-tx-2 hover:bg-bg-2 transition-colors whitespace-nowrap"
+              className="px-2 sm:px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
               style={{ border: '1px solid var(--bdr)' }}
             >
               格局统计
             </button>
             <button
               onClick={() => router.push('/similar')}
-              className="px-3 py-1.5 text-sm rounded-sm bg-ac text-white font-medium whitespace-nowrap"
+              className="px-2 sm:px-3 py-1.5 text-sm rounded-sm bg-ac-dim text-white font-medium whitespace-nowrap"
             >
               相似搜索
             </button>

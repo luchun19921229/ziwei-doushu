@@ -1,15 +1,15 @@
 /**
  * /knowledge — 知识库主页
- * 列出 14 主星，每星可看其在 13 宫位的解读
+ * 列出 14 主星
  */
 
 import Link from 'next/link';
-import { ALL_STARS, ALL_TOPICS, getKnowledge, STAR_BRIEF_SEO, STAR_TO_SLUG } from '@/lib/seo/knowledge';
+import { getAllKnowledgeRoutes, ALL_STARS, ALL_TOPICS, getKnowledge, STAR_BRIEF_SEO, STAR_TO_SLUG } from '@/lib/seo/knowledge';
 import { TOPIC_LABEL } from '@/lib/ziwei/db-analysis';
 
 export const metadata = {
-  title: '紫微斗数知识库 · 14 主星 × 13 宫位 · 倪海夏正宗体系',
-  description: '基于倪海夏《天纪》体系与古籍《紫微斗数全集》《骨髓赋》编纂的紫微斗数知识库。覆盖 14 主星在 13 个宫位的完整论断，含一句话定调、核心论断、命盘依据、经典出处。',
+  title: '紫微斗数知识库 · 14 主星 · 倪海夏正宗体系',
+  description: '紫微斗数十四主星简介、命宫特质与夫妻宫解读。',
   keywords: ['紫微斗数', '倪海夏', '倪海厦紫微斗数', '紫微斗数全集', '紫微斗数全书', '14 主星', '12 宫位'],
 };
 
@@ -43,8 +43,8 @@ export default function KnowledgeHomePage() {
           紫微斗数知识库
         </h1>
         <p style={{ fontSize: '14px', color: 'var(--tx-2)', letterSpacing: '0.08em', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-          14 主星 × 13 宫位 = <strong style={{ color: 'var(--ac)' }}>{ALL_STARS.length * ALL_TOPICS.length}</strong> 项专题<br />
-          基于倪海夏《天纪》体系编纂 · 含古籍引证
+          14 主星 · <strong style={{ color: 'var(--ac)' }}>{getAllKnowledgeRoutes().length}</strong> 项专题<br />
+          基于倪海夏《天纪》体系编纂
         </p>
       </div>
 

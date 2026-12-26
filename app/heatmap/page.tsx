@@ -123,8 +123,9 @@ export default function HeatmapPage() {
               </div>
             </div>
 
-            {/* Heatmap Grid */}
-            <div className="overflow-x-auto rounded-xl border border-white/10 bg-gray-900/50 p-4">
+            <p className="mb-2 text-xs text-gray-300 sm:hidden">左右滑动查看完整热力图 →</p>
+            <div role="region" aria-label="星曜分布热力图，可横向滚动" tabIndex={0}
+              className="w-full max-w-full min-w-0 overflow-x-auto overscroll-x-contain rounded-xl border border-white/10 bg-gray-900/50 p-4">
               <table className="w-full border-collapse" style={{ minWidth: '800px' }}>
                 <thead>
                   <tr>
