@@ -2,22 +2,22 @@ import { NextRequest, NextResponse } from 'next/server';
 import { generateChart } from '@/lib/ziwei/algorithm';
 import { extractFeatures, searchBucket, type SimilarityIndex, type SearchResult } from '@/lib/ziwei/similarity';
 import type { BirthInfo } from '@/lib/ziwei/types';
+import { getSynthesizedTotalCharts, synthesizeSimilarityBucket } from '@/lib/ziwei/similarity-local';
 import * as fs from 'fs';
 import * as path from 'path';
 
 // Module-level cache for the similarity index
 let indexCache: SimilarityIndex | null = null;
 
-class IndexMissingError extends Error {}
-
-async function loadIndex(): Promise<SimilarityIndex> {
+async function loadIndex(): Promise<SimilarityIndex | null> {
   if (indexCache) return indexCache;
 
   const filePath = path.join(process.cwd(), 'public', 'data', 'similarity-index.json');
   try {
     await fs.promises.access(filePath, fs.constants.R_OK);
-  } catch {
-    throw new IndexMissingError('索引文件不存在，请先运行: npx tsx scripts/build-similarity-index.ts');
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return null;
+    throw error;
   }
 
   const raw = await fs.promises.readFile(filePath, 'utf-8');
@@ -28,10 +28,10 @@ async function loadIndex(): Promise<SimilarityIndex> {
 
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
+    const body = await request.json().catch(() => null);
 
     // Basic validation
-    if (!body.year || !body.month || !body.day || body.hour === undefined) {
+    if (!body?.year || !body.month || !body.day || body.hour === undefined) {
       return NextResponse.json(
         { error: '缺少必要的出生信息' },
         { status: 400 }
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
     if (!Number.isInteger(birthInfo.month) || birthInfo.month < 1 || birthInfo.month > 12) {
       return NextResponse.json({ error: '月份必须在1-12之间' }, { status: 400 });
     }
-    if (!Number.isInteger(birthInfo.day) || birthInfo.day < 1 || birthInfo.day > 31) {
+    if (!Number.isInteger(birthInfo.day) || birthInfo.day < 1 || birthInfo.day > new Date(Date.UTC(birthInfo.year, birthInfo.month, 0)).getUTCDate()) {
       return NextResponse.json({ error: '日期必须在1-31之间' }, { status: 400 });
     }
     if (!Number.isInteger(birthInfo.hour) || birthInfo.hour < 0 || birthInfo.hour > 11) {
@@ -76,16 +76,8 @@ export async function POST(request: NextRequest) {
     // 4. Find the matching bucket
     const juIdx = chart.wuxingJu - 2; // 2→0, 3→1, ..., 6→4
     const bucketKey = `${chart.mingGongBranch}-${juIdx}`;
-    const bucket = index.buckets[bucketKey];
-
-    if (!bucket || bucket.length === 0) {
-      return NextResponse.json({
-        chart,
-        results: [],
-        totalInBucket: 0,
-        message: '未找到同类型的命盘数据',
-      });
-    }
+    const bucket = index ? index.buckets[bucketKey] ?? []
+      : synthesizeSimilarityBucket(chart.mingGongBranch, chart.wuxingJu);
 
     // 5. Search the bucket for most similar charts
     const rawTopN = Number(body.topN);
@@ -96,7 +88,8 @@ export async function POST(request: NextRequest) {
       chart,
       results,
       totalInBucket: bucket.length,
-      totalCharts: index.totalCharts,
+      totalCharts: index?.totalCharts ?? getSynthesizedTotalCharts(),
+      synthesized: !index,
       bucketKey,
       queryFeatures: {
         mingGongBranch: features.mingGongBranch,
@@ -106,12 +99,7 @@ export async function POST(request: NextRequest) {
         siHua: features.siHua,
       },
     });
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : '未知错误';
-    if (error instanceof IndexMissingError) {
-      return NextResponse.json({ error: message }, { status: 503 });
-    }
-    console.error('Similar charts error:', error);
-    return NextResponse.json({ error: message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ error: '搜索暂时不可用，请稍后重试' }, { status: 500 });
   }
 }

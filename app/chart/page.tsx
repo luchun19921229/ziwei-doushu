@@ -56,15 +56,15 @@ export default function ChartPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(info),
       });
-      if (!res.ok) {
-        const data = await res.json();
-        throw new Error(data.error ?? '命盘生成失败');
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !Array.isArray(data?.palaces) || data.palaces.length !== 12) {
+        setError(res.status === 400 ? '请检查出生日期、时辰和性别' : '命盘生成失败，请稍后重试');
+        return;
       }
-      const data: ZiweiChart = await res.json();
       setChart(data);
       setFocus(null);
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : '生成失败，请重试');
+    } catch {
+      setError('连接失败，请检查网络后重试');
     } finally {
       setLoading(false);
     }
