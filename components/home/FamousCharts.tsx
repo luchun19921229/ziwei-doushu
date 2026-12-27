@@ -1,17 +1,14 @@
-
 'use client';
+import Glyph from '@/components/Glyph';
+
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import FamousPersonCard from '../FamousPersonCard';
 import { FAMOUS_PERSONS, FAMOUS_CATEGORIES } from '@/lib/ziwei/famous';
 import type { FamousPerson } from '@/lib/ziwei/famous';
 
-interface FamousChartsProps {
-  colors: any;
-  theme: 'light' | 'dark';
-}
-
-export default function FamousCharts({ colors, theme }: FamousChartsProps) {
+export default function FamousCharts() {
+  const colors = { accent: 'var(--ac)', line: 'var(--bdr)', tagText: 'var(--ac)', textSecond: 'var(--tx-2)', textMuted: 'var(--tx-2)' };
   const [selectedCategory, setSelectedCategory] = useState<FamousPerson['category'] | 'all'>('all');
   const [visibleCount, setVisibleCount] = useState(6);
 
@@ -23,11 +20,11 @@ export default function FamousCharts({ colors, theme }: FamousChartsProps) {
   const hasMore = filteredPersons.length > visibleCount;
 
   const categoryColors: Record<string, string> = {
-    '商业': colors.goldSolid || '#d4a843',
-    '文艺': '#c084fc',
-    '科技': '#60a5fa',
-    '体育': '#fb923c',
-    '历史': '#facc15',
+    '商业': colors.accent,
+    '文艺': 'var(--quan)',
+    '科技': 'var(--ke)',
+    '体育': 'var(--ac)',
+    '历史': 'var(--ac)',
   };
 
   return (
@@ -42,14 +39,14 @@ export default function FamousCharts({ colors, theme }: FamousChartsProps) {
           className="text-center mb-10"
         >
           <div className="flex items-center justify-center gap-3 mb-6">
-            <div className="h-px w-12" style={{ background: colors.goldLine }} />
+            <div className="h-px w-12" style={{ background: colors.line }} />
             <span className="text-[10px] tracking-[0.5em] uppercase" style={{ color: colors.tagText }}>
               Famous Charts
             </span>
-            <div className="h-px w-12" style={{ background: colors.goldLine }} />
+            <div className="h-px w-12" style={{ background: colors.line }} />
           </div>
           <h2
-            className={`grad-text ${theme === 'dark' ? 'grad-text-dark' : 'grad-text-light'} font-bold mb-4 tracking-tight`}
+            className={`font-bold mb-4 tracking-tight`}
             style={{ fontSize: 'clamp(28px, 3.5vw, 42px)' }}
           >
             名人命盘 · 经典案例
@@ -75,15 +72,15 @@ export default function FamousCharts({ colors, theme }: FamousChartsProps) {
               setSelectedCategory('all');
               setVisibleCount(6);
             }}
-            className={`px-4 py-2 rounded-full text-[11px] font-medium transition-all ${selectedCategory === 'all' ? 'shadow-lg' : ''}`}
+            className={`px-4 py-2 rounded-md text-[11px] font-medium transition-all ${selectedCategory === 'all' ? 'shadow-lg' : ''}`}
             style={{
               background: selectedCategory === 'all'
-                ? colors.goldSolid
-                : (theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)'),
+                ? colors.accent
+                : 'var(--bg-1)',
               color: selectedCategory === 'all' ? '#fff' : colors.textMuted,
               border: selectedCategory === 'all'
                 ? 'none'
-                : `1px solid ${colors.goldLine}`,
+                : `1px solid ${colors.line}`,
             }}
           >
             全部 ({FAMOUS_PERSONS.length})
@@ -99,15 +96,15 @@ export default function FamousCharts({ colors, theme }: FamousChartsProps) {
                   setSelectedCategory(cat);
                   setVisibleCount(6);
                 }}
-                className={`px-4 py-2 rounded-full text-[11px] font-medium transition-all ${selectedCategory === cat ? 'shadow-lg' : ''}`}
+                className={`px-4 py-2 rounded-md text-[11px] font-medium transition-all ${selectedCategory === cat ? 'shadow-lg' : ''}`}
                 style={{
                   background: selectedCategory === cat
-                    ? (categoryColors[cat] || colors.goldSolid)
-                    : (theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)'),
+                    ? (categoryColors[cat] || colors.accent)
+                    : 'var(--bg-1)',
                   color: selectedCategory === cat ? '#fff' : colors.textMuted,
                   border: selectedCategory === cat
                     ? 'none'
-                    : `1px solid ${colors.goldLine}`,
+                    : `1px solid ${colors.line}`,
                 }}
               >
                 {cat} ({count})
@@ -150,11 +147,11 @@ export default function FamousCharts({ colors, theme }: FamousChartsProps) {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               onClick={() => setVisibleCount(prev => prev + 6)}
-              className="px-8 py-3 rounded-full text-sm font-medium transition-all"
+              className="px-8 py-3 rounded-md text-sm font-medium transition-all"
               style={{
                 background: 'transparent',
-                border: `1px solid ${colors.goldLine}`,
-                color: colors.goldSolid,
+                border: `1px solid ${colors.line}`,
+                color: colors.accent,
               }}
             >
               加载更多 · {filteredPersons.length - visibleCount} 个案例
@@ -169,7 +166,7 @@ export default function FamousCharts({ colors, theme }: FamousChartsProps) {
             animate={{ opacity: 1 }}
             className="text-center py-16"
           >
-            <div className="text-5xl mb-4">🌌</div>
+            <div className="text-5xl mb-4"><Glyph name="spark"/></div>
             <p className="text-sm" style={{ color: colors.textMuted }}>
               暂无该分类的名人案例
             </p>

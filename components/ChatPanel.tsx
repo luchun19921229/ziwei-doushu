@@ -1,4 +1,5 @@
 'use client';
+import Glyph from '@/components/Glyph';
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { ZiweiChart } from '@/lib/ziwei/types';
@@ -91,17 +92,17 @@ export default function ChatPanel({ chart }: ChatPanelProps) {
   return (
     <div className="flex flex-col h-full rounded-xl overflow-hidden card-glass">
       {/* 标题 */}
-      <div className="px-4 py-3 flex-shrink-0" style={{ borderBottom: '1px solid var(--t-border)' }}>
-        <h3 className="text-xs font-medium tracking-widest" style={{ color: 'var(--t-gold)' }}>AI 命盘解读</h3>
-        <p className="text-[10px] mt-0.5" style={{ color: 'var(--t-faint)' }}>倪海夏正宗紫微斗数 · 智慧解析</p>
+      <div className="px-4 py-3 flex-shrink-0" style={{ borderBottom: '1px solid var(--bdr)' }}>
+        <h3 className="text-xs font-medium tracking-widest" style={{ color: 'var(--ac)' }}>AI 命盘解读</h3>
+        <p className="text-[10px] mt-0.5" style={{ color: 'var(--tx-2)' }}>倪海夏正宗紫微斗数 · 智慧解析</p>
       </div>
 
       {/* 消息列表 */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
         {messages.length === 0 && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-8">
-            <div className="text-4xl mb-3" style={{ color: 'var(--t-gold)', opacity: 0.15 }}>✦</div>
-            <p className="text-xs leading-relaxed" style={{ color: 'var(--t-faint)' }}>
+            <div className="text-4xl mb-3" style={{ color: 'var(--ac)', opacity: 0.15 }}><Glyph name="spark"/></div>
+            <p className="text-xs leading-relaxed" style={{ color: 'var(--tx-2)' }}>
               命盘已生成，可直接提问<br />
               或从下方选择常见问题开始解读
             </p>
@@ -119,22 +120,22 @@ export default function ChatPanel({ chart }: ChatPanelProps) {
               <div
                 className="max-w-[85%] rounded-xl px-3.5 py-2.5 text-sm leading-relaxed"
                 style={msg.role === 'user' ? {
-                  background: 'rgba(212,168,67,0.1)',
-                  border: '1px solid rgba(212,168,67,0.2)',
-                  color: 'var(--t-gold)',
+                  background: 'var(--bg-1)',
+                  border: '1px solid var(--bdr)',
+                  color: 'var(--ac)',
                 } : {
-                  background: 'var(--t-card)',
-                  border: '1px solid var(--t-border)',
-                  color: 'var(--t-text)',
+                  background: 'var(--bg-card)',
+                  border: '1px solid var(--bdr)',
+                  color: 'var(--tx-0)',
                 }}
               >
                 {msg.role === 'assistant' && (
-                  <div className="text-[10px] mb-1" style={{ color: 'var(--t-faint)' }}>命理师 ·</div>
+                  <div className="text-[10px] mb-1" style={{ color: 'var(--tx-2)' }}>命理师 ·</div>
                 )}
                 <div className="whitespace-pre-wrap text-xs leading-relaxed">
                   {msg.content}
                   {loading && i === messages.length - 1 && msg.role === 'assistant' && (
-                    <span className="inline-block w-1.5 h-3 ml-0.5 animate-pulse" style={{ background: 'var(--t-gold)', opacity: 0.6 }} />
+                    <span className="inline-block w-1.5 h-3 ml-0.5 animate-pulse" style={{ background: 'var(--ac)', opacity: 0.6 }} />
                   )}
                 </div>
               </div>
@@ -154,17 +155,17 @@ export default function ChatPanel({ chart }: ChatPanelProps) {
                 disabled={loading}
                 className="text-left text-[10px] rounded-lg px-2.5 py-2 transition-all line-clamp-2"
                 style={{
-                  color: 'var(--t-text2)',
-                  border: '1px solid var(--t-border)',
+                  color: 'var(--tx-2)',
+                  border: '1px solid var(--bdr)',
                   background: 'transparent',
                 }}
                 onMouseEnter={e => {
-                  e.currentTarget.style.borderColor = 'rgba(212,168,67,0.3)';
-                  e.currentTarget.style.color = 'var(--t-gold)';
+                  e.currentTarget.style.borderColor = 'var(--bdr)';
+                  e.currentTarget.style.color = 'var(--ac)';
                 }}
                 onMouseLeave={e => {
-                  e.currentTarget.style.borderColor = 'var(--t-border)';
-                  e.currentTarget.style.color = 'var(--t-text2)';
+                  e.currentTarget.style.borderColor = 'var(--bdr)';
+                  e.currentTarget.style.color = 'var(--tx-2)';
                 }}
               >
                 {q}
@@ -175,7 +176,7 @@ export default function ChatPanel({ chart }: ChatPanelProps) {
       )}
 
       {/* 输入框 */}
-      <div className="px-3 pb-3 pt-2 flex-shrink-0" style={{ borderTop: '1px solid var(--t-border)' }}>
+      <div className="px-3 pb-3 pt-2 flex-shrink-0" style={{ borderTop: '1px solid var(--bdr)' }}>
         <div className="flex gap-2">
           <input
             type="text"
@@ -186,9 +187,9 @@ export default function ChatPanel({ chart }: ChatPanelProps) {
             disabled={loading}
             className="flex-1 rounded-lg px-3 py-2 text-xs focus:outline-none transition-colors"
             style={{
-              background: 'var(--t-card)',
-              border: '1px solid var(--t-border)',
-              color: 'var(--t-text)',
+              background: 'var(--bg-card)',
+              border: '1px solid var(--bdr)',
+              color: 'var(--tx-0)',
             }}
           />
           <button
@@ -196,9 +197,9 @@ export default function ChatPanel({ chart }: ChatPanelProps) {
             disabled={loading || !input.trim()}
             className="px-3 py-2 rounded-lg text-xs font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed"
             style={{
-              background: 'rgba(212,168,67,0.15)',
-              border: '1px solid rgba(212,168,67,0.25)',
-              color: 'var(--t-gold)',
+              background: 'var(--bdr)',
+              border: '1px solid var(--bdr)',
+              color: 'var(--ac)',
             }}
           >
             解读

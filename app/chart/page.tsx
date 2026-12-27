@@ -1,6 +1,6 @@
 'use client';
+import Glyph from '@/components/Glyph';
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
 import BirthForm, { type BirthFormState } from '@/components/BirthForm';
 import ChartBoard from '@/components/ChartBoard';
 import InsightPanel from '@/components/InsightPanel';
@@ -14,7 +14,6 @@ import { formToSearchParams, searchParamsToForm, formToBirthInfo } from '@/lib/z
 import { useHistory } from '@/lib/ziwei/history';
 
 export default function ChartPage() {
-  const router = useRouter();
 
   // ── 命盘状态 ──────────────────────────────────────────────
   const [chart, setChart] = useState<ZiweiChart | null>(null);
@@ -22,7 +21,6 @@ export default function ChartPage() {
   const [error, setError] = useState('');
   const [savedForm, setSavedForm] = useState<BirthFormState | null>(null);
   const [formKey, setFormKey] = useState(0);
-  const [copied, setCopied] = useState(false);
   const [shareModalOpen, setShareModalOpen] = useState(false);
 
   // ── 聚焦状态（宫位/星曜/四化）────────────────────────────
@@ -82,23 +80,6 @@ export default function ChartPage() {
     }
   };
 
-  // ── 分享：暂关闭（隐私问题：分享卡含出生日期+城市，等于暴露身份信息）──
-  const handleShare = () => {
-    alert('分享功能正在完善中（隐私脱敏方案）— 公测版本将正式开放');
-  };
-
-  // 计算分享 URL (隐私脱敏：仅包含年月日，不包含具体时间和城市)
-  const shareUrl = savedForm
-    ? `${typeof window !== 'undefined' ? window.location.origin : ''}/chart?${formToSearchParams({
-        ...savedForm,
-        clockHour: '8',
-        clockMinute: '0',
-        province: '',
-        city: '',
-        longitude: 120,
-      }).toString()}`
-    : '';
-
   const handleLoadHistory = (form: BirthFormState) => {
     setSavedForm(form);
     const params = formToSearchParams(form);
@@ -131,44 +112,12 @@ export default function ChartPage() {
         ═══════════════════════════════════════════════════ */
         <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
 
-          {/* 简洁顶栏 */}
-          <header style={{
-            position: 'sticky', top: 0, zIndex: 50,
-            background: 'color-mix(in srgb, var(--bg-0) 92%, transparent)',
-            backdropFilter: 'blur(20px)',
-            WebkitBackdropFilter: 'blur(20px)',
-            borderBottom: '1px solid var(--bdr)',
-            display: 'flex', alignItems: 'center',
-            padding: '0 24px', height: '52px',
-            gap: '16px',
-          }}>
-            <button
-              onClick={() => router.push('/')}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '4px',
-                fontSize: '13px', color: 'var(--tx-3)',
-                background: 'none', border: 'none', cursor: 'pointer',
-                padding: '4px 0',
-                transition: 'color 0.15s',
-              }}
-              onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = 'var(--tx-1)'; }}
-              onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = 'var(--tx-3)'; }}
-            >
-              <span style={{ fontSize: '16px' }}>‹</span>
-              <span>返回</span>
-            </button>
-            <div style={{ width: '1px', height: '20px', background: 'var(--bdr-med)' }} />
-            <span style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em' }}>紫微命盘</span>
-          </header>
-
           {/* 表单内容 */}
-          <div style={{ maxWidth: '440px', margin: '0 auto', padding: '48px 24px 80px', flex: 1, width: '100%' }}>
+          <div style={{ maxWidth: '520px', margin: '0 auto', padding: '32px 14px 80px', flex: 1, width: '100%' }}>
             <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-              <div style={{ fontSize: '36px', color: 'var(--ac)', opacity: 0.12, marginBottom: '14px', lineHeight: 1 }}>
-                ☯
-              </div>
+
               <h1 style={{ fontSize: '20px', fontWeight: 600, letterSpacing: '0.2em', color: 'var(--tx-0)', marginBottom: '8px' }}>
-                起紫微命盘
+                我的星盘
               </h1>
               <p style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.05em' }}>
                 输入出生年月日时 · 以公历为准
@@ -209,13 +158,18 @@ export default function ChartPage() {
             {history.length > 0 && (
               <div style={{ marginTop: '40px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-                  <span style={{ fontSize: '10px', letterSpacing: '0.4em', color: 'var(--tx-3)' }}>历史命盘</span>
+                  <span style={{ fontSize: '10px', letterSpacing: '0.4em', color: 'var(--tx-3)' }}>历史星盘</span>
                   <div style={{ flex: 1, height: '1px', background: 'var(--bdr)' }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   {history.map(entry => (
                     <div
+                      className="sticker"
                       key={entry.id}
+                      tabIndex={0}
+                      onKeyDown={e => {
+                        if (e.target === e.currentTarget && e.key === 'Enter') handleLoadHistory(entry.form);
+                      }}
                       onClick={() => handleLoadHistory(entry.form)}
                       style={{
                         display: 'flex', alignItems: 'center', gap: '10px',
@@ -229,7 +183,7 @@ export default function ChartPage() {
                       onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--ac-bdr)'; }}
                       onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--bdr)'; }}
                     >
-                      <span style={{ fontSize: '11px', color: 'var(--ac)', opacity: 0.5, flexShrink: 0 }}>☯</span>
+                      <span style={{ fontSize: '11px', color: 'var(--ac)', opacity: 0.5, flexShrink: 0 }}><Glyph name="spark"/></span>
                       <span style={{
                         fontSize: '12px', flex: 1,
                         overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
@@ -238,7 +192,7 @@ export default function ChartPage() {
                         {entry.label}
                       </span>
                       <button
-                        onClick={e => { e.stopPropagation(); removeHistory(entry.id); }}
+                        aria-label="删除记录" onClick={e => { e.stopPropagation(); removeHistory(entry.id); }}
                         style={{
                           fontSize: '16px', color: 'var(--tx-3)',
                           background: 'none', border: 'none',
@@ -248,7 +202,7 @@ export default function ChartPage() {
                         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = '1'; }}
                         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = '0.5'; }}
                       >
-                        ×
+                        <Glyph name="close"/>
                       </button>
                     </div>
                   ))}
@@ -269,35 +223,13 @@ export default function ChartPage() {
           <div className="chart-workspace-left">
             <ChartBoard
               chart={chart}
+              onReset={handleReset}
+              onShare={savedForm ? () => setShareModalOpen(true) : undefined}
               onStarSelect={handleStarClick}
               onPalaceSelect={handlePalaceClick}
               onSiHuaClick={handleSiHuaBadgeClick}
             />
 
-            {/* 底部操作区 */}
-            <div style={{ marginTop: '24px', display: 'flex', justifyContent: 'center', gap: '8px' }}>
-              <button
-                onClick={handleReset}
-                style={{
-                  fontSize: '11px', color: 'var(--tx-3)',
-                  background: 'none', border: '1px solid var(--bdr)',
-                  borderRadius: 'var(--r-pill)', padding: '5px 16px',
-                  cursor: 'pointer', transition: 'color 0.15s, border-color 0.15s',
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.color = 'var(--tx-1)';
-                  el.style.borderColor = 'var(--bdr-med)';
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.color = 'var(--tx-3)';
-                  el.style.borderColor = 'var(--bdr)';
-                }}
-              >
-                重新起盘
-              </button>
-            </div>
           </div>
 
           {/* 右栏：洞察工作区 */}
@@ -311,12 +243,12 @@ export default function ChartPage() {
               ) : undefined;
               return famous ? <FamousPersonCard person={famous} /> : null;
             })()}
-            <PatternsCard chart={chart} />
             <InsightPanel
               chart={chart}
               selectedPalace={focus?.type === 'palace' ? focus.palace : undefined}
-              selectedSiHua={focus?.type === 'sihua' ? { starName: focus.label.split(' ')[0].replace('化', ''), siHua: focus.siHua!, view: (focus as any).view || 'mingpan' } : undefined}
+              selectedSiHua={focus?.type === 'sihua' ? { starName: focus.label.split(' ')[0].replace('化', ''), siHua: focus.siHua!, view: focus.view || 'mingpan' } : undefined}
             />
+            <PatternsCard chart={chart} />
           </div>
 
         </div>
@@ -327,17 +259,7 @@ export default function ChartPage() {
         <ShareModal
           open={shareModalOpen}
           onClose={() => setShareModalOpen(false)}
-          shareUrl={shareUrl}
           chart={chart}
-          birth={{
-            year: savedForm.year,
-            month: savedForm.month,
-            day: savedForm.day,
-            hour: savedForm.clockHour,
-            minute: savedForm.clockMinute,
-            gender: savedForm.gender,
-            city: savedForm.city || undefined,
-          }}
         />
       )}
     </div>

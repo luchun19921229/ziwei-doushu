@@ -26,19 +26,8 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
   if (!book) notFound();
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
-      <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
-          ← 古籍库
-        </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.2em' }}>
-          《{book.title}》
-        </div>
-        <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
-          首页 →
-        </Link>
-      </div>
+    <div className="atlas" style={{ minHeight: '100vh' }}>
+      <nav className="text-center text-sm text-ac"><Link href="/library">古籍原典</Link></nav>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
         {/* 书名信息 */}
@@ -55,8 +44,8 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
         </div>
 
         {/* 章节目录 */}
-        <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid rgba(184,146,42,0.2)', overflow: 'hidden' }}>
-          <div style={{ padding: '14px 20px', borderBottom: '1px solid rgba(184,146,42,0.15)', fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.3em' }}>
+        <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid var(--bdr)', overflow: 'hidden' }}>
+          <div style={{ padding: '14px 20px', borderBottom: '1px solid var(--bdr)', fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.3em' }}>
             CHAPTERS · 章节目录
           </div>
           {book.chapters.map((chapter, i) => (
@@ -68,12 +57,12 @@ export default async function BookPage({ params }: { params: Promise<{ book: str
                 alignItems: 'baseline',
                 gap: '14px',
                 padding: '14px 20px',
-                borderBottom: i === book.chapters.length - 1 ? 'none' : '1px dashed rgba(184,146,42,0.15)',
+                borderBottom: i === book.chapters.length - 1 ? 'none' : '1px dashed var(--bdr)',
                 textDecoration: 'none',
                 color: 'inherit',
                 transition: 'background 0.15s',
               }}
-              className="hover:bg-amber-50"
+              className="hover:bg-[var(--bg-card)]"
             >
               <div style={{ fontSize: '12px', color: 'var(--ac)', fontWeight: 600, minWidth: '40px', letterSpacing: '0.1em' }}>
                 {String(i + 1).padStart(2, '0')}
