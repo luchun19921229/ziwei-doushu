@@ -15,19 +15,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const hits = q ? searchClassics(q, 50) : [];
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
-      <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
-          ← 古籍库
-        </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.2em' }}>
-          搜索结果
-        </div>
-        <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
-          首页 →
-        </Link>
-      </div>
+    <div className="atlas" style={{ minHeight: '100vh' }}>
+      <nav className="text-center text-sm text-ac"><Link href="/library">古籍原典</Link></nav>
 
       <div className="max-w-3xl mx-auto px-6 py-12">
         <div className="text-center mb-10">
@@ -49,9 +38,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             borderRadius: '12px',
             textAlign: 'center',
             color: 'var(--tx-2)',
-            border: '1px solid rgba(184,146,42,0.15)',
+            border: '1px solid var(--bdr)',
           }}>
-            <div style={{ fontSize: '40px', marginBottom: '12px', opacity: 0.4 }}>📜</div>
+
             {q ? (
               <>
                 <div style={{ fontSize: '14px', marginBottom: '6px' }}>暂未在已收录古籍中找到这个关键词</div>
@@ -78,7 +67,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                     background: 'var(--bg-card)',
                     padding: '16px 20px',
                     borderRadius: '10px',
-                    border: '1px solid rgba(184,146,42,0.18)',
+                    border: '1px solid var(--bdr)',
                     textDecoration: 'none',
                     color: 'inherit',
                     transition: 'border-color 0.15s',
@@ -114,7 +103,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       </div>
 
       <style>{`
-        mark { background: rgba(184,146,42,0.3); color: #8b6a14; padding: 0 2px; border-radius: 2px; font-weight: 600; }
+        mark { background: var(--bdr); color: var(--ac); padding: 0 2px; border-radius: 2px; font-weight: 600; }
       `}</style>
     </div>
   );

@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useRouter } from 'next/navigation';
 import BirthForm from '@/components/BirthForm';
 import type { BirthInfo, ZiweiChart } from '@/lib/ziwei/types';
 import { BRANCHES, STEMS } from '@/lib/ziwei/constants';
@@ -44,7 +43,6 @@ const MAJOR_STARS = [
 ];
 
 export default function SimilarPage() {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<SearchResponse | null>(null);
   const [error, setError] = useState('');
@@ -73,60 +71,11 @@ export default function SimilarPage() {
   return (
     <div className="min-h-screen bg-[var(--bg-0)] text-[var(--tx-1)]">
       {/* 顶部导航 */}
-      <nav
-        className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md"
-        style={{
-          background: 'var(--bg-0)',
-          borderBottom: '1px solid var(--bdr)',
-        }}
-      >
-        <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
-          <button onClick={() => router.push('/')} className="text-lg font-bold text-[var(--tx-0)] whitespace-nowrap">
-            紫微命盘
-          </button>
-          <div className="flex gap-2">
-            <button
-              onClick={() => router.push('/')}
-              className="hidden sm:block px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
-              style={{ border: '1px solid var(--bdr)' }}
-            >
-              首页
-            </button>
-            <button
-              onClick={() => router.push('/chart')}
-              className="px-2 sm:px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
-              style={{ border: '1px solid var(--bdr)' }}
-            >
-              排盘
-            </button>
-            <button
-              onClick={() => router.push('/heatmap')}
-              className="hidden sm:block px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
-              style={{ border: '1px solid var(--bdr)' }}
-            >
-              热力图
-            </button>
-            <button
-              onClick={() => router.push('/patterns')}
-              className="px-2 sm:px-3 py-1.5 text-sm rounded-sm text-[var(--tx-2)] hover:bg-[var(--bg-2)] transition-colors whitespace-nowrap"
-              style={{ border: '1px solid var(--bdr)' }}
-            >
-              格局统计
-            </button>
-            <button
-              onClick={() => router.push('/similar')}
-              className="px-2 sm:px-3 py-1.5 text-sm rounded-sm bg-ac-dim text-white font-medium whitespace-nowrap"
-            >
-              相似搜索
-            </button>
-          </div>
-        </div>
-      </nav>
 
-      <main className="pt-20 pb-16 px-4 max-w-6xl mx-auto">
+      <main className="pt-9 pb-16 px-4 max-w-6xl mx-auto">
         {/* 标题 */}
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-[var(--tx-0)] mb-2">相似命盘搜索</h1>
+          <h1 className="text-3xl font-bold text-[var(--tx-0)] mb-2">寻找同频星盘</h1>
           <p className="text-[var(--tx-2)]">
             输入出生信息，按命盘特征搜索最相似的命盘
           </p>
@@ -137,8 +86,8 @@ export default function SimilarPage() {
 
         {/* 搜索表单 */}
         <div className="max-w-2xl mx-auto mb-10">
-          <div className="card p-6">
-            <BirthForm onSubmit={handleSearch} loading={loading} />
+          <div className="search-form">
+            <BirthForm submitLabel="寻找同频星盘" onSubmit={handleSearch} loading={loading} />
           </div>
         </div>
 
@@ -174,7 +123,7 @@ export default function SimilarPage() {
               <p className="mb-4 text-sm">使用本地推算样本（农历 1964–2023 年，不含闰月），非真实用户记录。</p>
             )}
             {/* 概览统计 */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div className="metrics grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
               <StatCard label="总搜索范围" value={`${result.totalCharts.toLocaleString()}`} sub="命盘" />
               <StatCard label="同类型命盘" value={`${result.totalInBucket.toLocaleString()}`} sub="同命宫+五行局" />
               <StatCard label="匹配结果" value={`${result.results.length}`} sub="条" />
@@ -225,7 +174,7 @@ export default function SimilarPage() {
               <button
                 onClick={() => setShowChart(false)}
                 className={`px-4 py-2 rounded-sm text-sm font-medium transition-colors ${
-                  !showChart ? 'bg-ac-dim text-white' : 'bg-[var(--bg-1)] text-[var(--tx-2)] hover:bg-[var(--bg-2)]'
+                  !showChart ? 'bg-ac-dim text-tx-2' : 'bg-[var(--bg-1)] text-[var(--tx-2)] hover:bg-[var(--bg-2)]'
                 }`}
               >
                 相似命盘 ({result.results.length})
@@ -233,7 +182,7 @@ export default function SimilarPage() {
               <button
                 onClick={() => setShowChart(true)}
                 className={`px-4 py-2 rounded-sm text-sm font-medium transition-colors ${
-                  showChart ? 'bg-ac-dim text-white' : 'bg-[var(--bg-1)] text-[var(--tx-2)] hover:bg-[var(--bg-2)]'
+                  showChart ? 'bg-ac-dim text-tx-2' : 'bg-[var(--bg-1)] text-[var(--tx-2)] hover:bg-[var(--bg-2)]'
                 }`}
               >
                 我的命盘
@@ -319,7 +268,7 @@ export default function SimilarPage() {
         className="py-6 text-center text-sm text-[var(--tx-2)]"
         style={{ borderTop: '1px solid var(--bdr)' }}
       >
-        <p>紫微斗数排盘引擎 — 51.8 万命盘数据库驱动</p>
+        <p>紫微斗数排盘引擎 — 本地推算样本</p>
       </footer>
     </div>
   );
@@ -364,7 +313,7 @@ function SimilarCard({ result, rank }: { result: SimilarResult; rank: number }) 
             </div>
           </div>
         </div>
-        <div className={`text-2xl font-bold ${scoreColor}`}>
+        <div className={`match text-2xl font-bold ${scoreColor}`}>
           {score}<span className="text-sm">%</span>
         </div>
       </div>
@@ -372,10 +321,10 @@ function SimilarCard({ result, rank }: { result: SimilarResult; rank: number }) 
       {/* 详细匹配 */}
       <div className="flex flex-wrap gap-3 text-xs text-[var(--tx-2)] mb-3">
         <span className={details.mingGongMatch ? 'text-lu font-medium' : ''}>
-          命宫{details.mingGongMatch ? '✓' : '✗'}
+          命宫{details.mingGongMatch ? '' : '✗'}
         </span>
         <span className={details.wuxingJuMatch ? 'text-lu font-medium' : ''}>
-          五行局{details.wuxingJuMatch ? '✓' : '✗'}
+          五行局{details.wuxingJuMatch ? '' : '✗'}
         </span>
         <span>
           星曜 {details.starMatch}/{details.starTotal}

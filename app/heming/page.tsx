@@ -1,11 +1,10 @@
 'use client';
+import Glyph from '@/components/Glyph';
 import { readAnalysis } from '@/lib/ziwei/read-analysis';
 import { useState, useCallback, useRef } from 'react';
-import { useRouter } from 'next/navigation';
 import BirthForm, { type BirthFormState } from '@/components/BirthForm';
 import { formToBirthInfo } from '@/lib/ziwei/share';
 import type { BirthInfo, ZiweiChart } from '@/lib/ziwei/types';
-import { useTheme } from '@/components/ThemeProvider';
 
 // ─── AiContent 渲染器（与 InsightPanel 一致）────────────────
 function AiContent({ text, streaming }: { text: string; streaming?: boolean }) {
@@ -16,7 +15,7 @@ function AiContent({ text, streaming }: { text: string; streaming?: boolean }) {
         const sectionMatch = line.match(/^\*\*【(.+?)】\*\*$/);
         if (sectionMatch) {
           return (
-            <div key={i} style={{ paddingTop: i === 0 ? 0 : '14px', paddingBottom: '4px' }}>
+            <div className="section-title" key={i} style={{ paddingTop: i === 0 ? 0 : '14px', paddingBottom: '4px' }}>
               <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ac)', letterSpacing: '0.04em' }}>
                 【{sectionMatch[1]}】
               </span>
@@ -48,9 +47,6 @@ function AiContent({ text, streaming }: { text: string; streaming?: boolean }) {
 }
 
 export default function HemingPage() {
-  const router = useRouter();
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   // ─── 双方命盘状态 ─────────────────────────────────────────
   // 双方表单状态由 BirthForm onFormSave 同步到此处，统一按钮触发起盘
@@ -63,6 +59,7 @@ export default function HemingPage() {
   const [question, setQuestion] = useState('');
   const [analysisError, setAnalysisError] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
+  const [pair, setPair] = useState<ZiweiChart[]>([]);
   const analysisRef = useRef<HTMLDivElement>(null);
 
   // ─── 起盘（单次调用，返回 chart 给统一流程使用）──────────
@@ -106,6 +103,7 @@ export default function HemingPage() {
         return;
       }
 
+      setPair([cA,cB]);
       const res = await fetch('/api/heming', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -122,51 +120,28 @@ export default function HemingPage() {
   }, [formA, formB, generateChart]);
 
   const cardStyle = {
-    background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(255,255,255,0.9)',
-    border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(200,160,60,0.2)'}`,
+    background: 'var(--bg-card)',
+    border: `1px solid var(--bdr)`,
     borderRadius: '16px',
     padding: '24px',
   };
 
   const labelStyle = {
-    fontSize: '10px', letterSpacing: '0.4em', color: 'var(--ac)', opacity: 0.7,
+    fontSize: '13px', letterSpacing: '0.15em', color: 'var(--ac)',
     marginBottom: '16px', display: 'block',
   };
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-0)' }}>
-      {/* 顶栏 */}
-      <header style={{
-        position: 'sticky', top: 0, zIndex: 50,
-        background: isDark ? 'rgba(2,8,16,0.88)' : 'rgba(250,245,235,0.92)',
-        backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid var(--bdr)',
-        display: 'flex', alignItems: 'center', padding: '0 24px', height: '52px', gap: '16px',
-      }}>
-        <button
-          onClick={() => router.push('/')}
-          style={{
-            display: 'flex', alignItems: 'center', gap: '4px', fontSize: '13px',
-            color: 'var(--tx-3)', background: 'none', border: 'none', cursor: 'pointer',
-          }}
-        >
-          <span style={{ fontSize: '16px' }}>‹</span>
-          <span>返回</span>
-        </button>
-        <div style={{ width: '1px', height: '20px', background: 'var(--bdr-med)' }} />
-        <span style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em' }}>合盘分析</span>
-        <div style={{ flex: 1 }} />
-        <span style={{ fontSize: '11px', color: 'var(--tx-3)' }}>感情 · 合伙 · 亲子 · 朋友</span>
-      </header>
 
       {/* 主体 */}
-      <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '32px 24px 80px' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', padding: '26px 12px 80px' }}>
 
         {/* 标题 */}
         <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-          <div style={{ fontSize: '28px', color: 'var(--ac)', opacity: 0.15, marginBottom: '12px' }}>☯</div>
+          <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--ac)', marginBottom: '8px' }}><Glyph name="spark"/></div>
           <h1 style={{ fontSize: '22px', fontWeight: 600, letterSpacing: '0.15em', color: 'var(--tx-0)', marginBottom: '8px' }}>
-            紫微合盘
+            双人合盘
           </h1>
           <p style={{ fontSize: '13px', color: 'var(--tx-3)', lineHeight: 1.6 }}>
             输入两个人的出生信息，本地规则引擎分析双方命盘的缘分匹配度、感情走向与相处建议
@@ -178,7 +153,7 @@ export default function HemingPage() {
           className="heming-grid">
           {/* 甲方 */}
           <div style={cardStyle}>
-            <span style={labelStyle}>甲方 — A</span>
+            <span style={labelStyle}>甲方 A　樱雾粉</span>
             <BirthForm
               hideSubmit
               onSubmit={() => {}}
@@ -186,9 +161,9 @@ export default function HemingPage() {
             />
           </div>
 
-          {/* 乙方 */}
+          <span className="connector"><Glyph name="pair" size={26}/></span>
           <div style={cardStyle}>
-            <span style={labelStyle}>乙方 — B</span>
+            <span style={labelStyle}>乙方 B　星云紫</span>
             <BirthForm
               hideSubmit
               onSubmit={() => {}}
@@ -198,7 +173,7 @@ export default function HemingPage() {
         </div>
 
         {/* ═══ 大合盘分析框（视觉中心，始终显示）════════════════ */}
-        <div ref={analysisRef} style={{
+        <div className="analysis" ref={analysisRef} style={{
           ...cardStyle,
           minHeight: '320px', scrollMarginTop: '72px', overflowWrap: 'anywhere',
           padding: '32px',
@@ -208,7 +183,7 @@ export default function HemingPage() {
         }}>
           {/* 区块标题 */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: (analysis || analyzing) ? '20px' : '24px' }}>
-            <span style={{ color: 'var(--ac)', opacity: 0.6 }}>◉</span>
+            <span style={{ color: 'var(--ac)', opacity: 0.6 }}><Glyph name="spark"/></span>
             <span style={{ fontSize: '11px', letterSpacing: '0.3em', color: 'var(--tx-3)' }}>合盘分析 · HEMING</span>
           </div>
 
@@ -223,10 +198,10 @@ export default function HemingPage() {
                 onClick={() => runAnalysis()}
                 style={{
                   padding: '14px 40px', borderRadius: 'var(--r-pill)', border: 'none',
-                  background: 'linear-gradient(135deg, #9a6210, #c88020)',
-                  color: '#fff8e8', fontSize: '14px', fontWeight: 600,
+                  background: 'var(--bg-2)',
+                  color: 'var(--ac)', fontSize: '14px', fontWeight: 600,
                   letterSpacing: '0.15em', cursor: 'pointer',
-                  boxShadow: '0 4px 16px rgba(140,100,20,0.25)',
+                  boxShadow: '0 4px 16px var(--bdr)',
                   transition: 'transform 0.15s',
                 }}
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.transform = 'translateY(-1px)'; }}
@@ -235,7 +210,7 @@ export default function HemingPage() {
                 开始合盘分析
               </button>
               {formError && (
-                <div style={{ marginTop: '20px', fontSize: '13px', color: '#dc2626' }}>
+                <div style={{ marginTop: '20px', fontSize: '13px', color: 'var(--ji)' }}>
                   {formError}
                 </div>
               )}
@@ -253,6 +228,12 @@ export default function HemingPage() {
             </div>
           )}
 
+          {analysis && <div className="pair-summary">
+            {pair.map((chart,i) => <div key={i}>
+              <strong>{i ? 'B' : 'A'} · {chart.wuxingJuName}</strong>
+              <p>命宫　{chart.palaces.find(p => p.isMingGong)?.stars.filter(s => s.type === 'major').map(s => s.name).join(' · ') || '空宫'}</p>
+            </div>)}
+          </div>}
           {analysis && <AiContent text={analysis} streaming={analyzing} />}
 
           {analysisError && (
@@ -316,8 +297,8 @@ export default function HemingPage() {
                 disabled={analyzing}
                 style={{
                   padding: '10px 20px', borderRadius: 'var(--r-sm)', border: 'none',
-                  background: analyzing ? 'var(--bg-2)' : 'var(--tx-0)',
-                  color: analyzing ? 'var(--tx-3)' : 'var(--bg-0)',
+                  background: analyzing ? 'var(--bg-2)' : 'var(--bg-2)',
+                  color: analyzing ? 'var(--tx-3)' : 'var(--ac)',
                   fontSize: '13px', fontWeight: 500,
                   cursor: analyzing ? 'not-allowed' : 'pointer',
                   transition: 'all 0.15s', whiteSpace: 'nowrap',
