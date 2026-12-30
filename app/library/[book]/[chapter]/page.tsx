@@ -32,19 +32,8 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
   const nextIdx = chapterIdx + 1;
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
-      <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href={`/library/${book.slug}`} style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
-          ← 《{book.title}》目录
-        </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.15em' }}>
-          {chapter.title}
-        </div>
-        <Link href="/library" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
-          古籍库 →
-        </Link>
-      </div>
+    <div className="atlas" style={{ minHeight: '100vh' }}>
+      <nav className="text-center text-sm text-ac"><Link href="/library">古籍原典</Link>　<Link href={`/library/${book.slug}`}>章节目录</Link></nav>
 
       <article className="max-w-3xl mx-auto px-6 py-12">
         {/* 标题 */}
@@ -63,7 +52,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
         </div>
 
         {/* 段落 */}
-        <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid rgba(184,146,42,0.2)', padding: '32px 28px' }}>
+        <div style={{ background: 'var(--bg-card)', borderRadius: '14px', border: '1px solid var(--bdr)', padding: '32px 28px' }}>
           {chapter.paragraphs.map((p, i) => (
             <div
               key={p.id}
@@ -71,8 +60,8 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
               style={{
                 marginBottom: i === chapter.paragraphs.length - 1 ? 0 : '20px',
                 paddingBottom: i === chapter.paragraphs.length - 1 ? 0 : '20px',
-                borderBottom: i === chapter.paragraphs.length - 1 ? 'none' : '1px dashed rgba(184,146,42,0.15)',
-                scrollMarginTop: '80px',
+                borderBottom: i === chapter.paragraphs.length - 1 ? 'none' : '1px dashed var(--bdr)',
+                scrollMarginTop: '120px',
               }}
             >
               <div style={{
@@ -105,7 +94,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
                   marginTop: '8px',
                   marginLeft: '36px',
                   padding: '8px 12px',
-                  background: 'rgba(184,146,42,0.05)',
+                  background: 'var(--bg-1)',
                   borderRadius: '6px',
                   fontSize: '13px',
                   color: 'var(--tx-2)',
@@ -120,7 +109,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
                   marginTop: '8px',
                   marginLeft: '36px',
                   padding: '8px 12px',
-                  background: 'rgba(196,90,45,0.05)',
+                  background: 'var(--bg-1)',
                   borderRadius: '6px',
                   fontSize: '13px',
                   color: 'var(--tx-2)',
@@ -143,7 +132,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
                 flex: 1,
                 padding: '14px 18px',
                 background: 'var(--bg-card)',
-                border: '1px solid rgba(184,146,42,0.2)',
+                border: '1px solid var(--bdr)',
                 borderRadius: '10px',
                 textDecoration: 'none',
                 color: 'var(--tx-0)',
@@ -160,7 +149,7 @@ export default async function ChapterPage({ params }: { params: Promise<{ book: 
                 flex: 1,
                 padding: '14px 18px',
                 background: 'var(--bg-card)',
-                border: '1px solid rgba(184,146,42,0.2)',
+                border: '1px solid var(--bdr)',
                 borderRadius: '10px',
                 textDecoration: 'none',
                 color: 'var(--tx-0)',

@@ -1,8 +1,6 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import SiteSubNav from '@/components/SiteSubNav';
-import { useTheme } from '@/components/ThemeProvider';
 
 interface HeatmapData {
   totalCharts: number;
@@ -15,29 +13,12 @@ interface HeatmapData {
   palaceTotal: Record<string, number>;
 }
 
-function getCellColors(value: number, max: number, isDark: boolean): { bg: string; fg: string } {
-  if (max === 0 || value === 0) {
-    return isDark
-      ? { bg: 'rgba(255, 255, 255, 0.03)', fg: 'var(--tx-3)' }
-      : { bg: 'rgba(0, 0, 0, 0.025)', fg: 'var(--tx-3)' };
-  }
-  const t = Math.min(Math.max(value / max, 0), 1);
-  if (isDark) {
-    const h = Math.round(215 - t * 172); // 深蓝 → 暖金
-    const s = Math.round(36 + t * 44);
-    const l = Math.round(14 + t * 36);
-    return {
-      bg: `hsl(${h} ${s}% ${l}%)`,
-      fg: t > 0.45 ? '#0d0d0b' : '#e8eef6',
-    };
-  }
-  const h = Math.round(44 - t * 10); // 暖米金 → 墨琥珀
-  const s = Math.round(45 + t * 35);
-  const l = Math.round(94 - t * 48);
-  return {
-    bg: `hsl(${h} ${s}% ${l}%)`,
-    fg: t > 0.52 ? '#ffffff' : '#1a1a18',
-  };
+function getColor(value: number, max: number): string {
+  const t = max ? value / max : 0;
+  // 白 → 樱雾粉 → 丁香紫，分段线性插值。
+  const [start, end] = t < 0.5 ? [[255,255,255], [251,225,239]] : [[251,225,239], [200,182,239]];
+  const weight = t < 0.5 ? t * 2 : t * 2 - 1;
+  return `rgb(${start.map((v,i) => Math.round(v + (end[i] - v) * weight)).join(',')})`;
 }
 
 function formatNumber(n: number): string {
@@ -45,8 +26,6 @@ function formatNumber(n: number): string {
 }
 
 export default function HeatmapPage() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   const [data, setData] = useState<HeatmapData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -99,13 +78,12 @@ export default function HeatmapPage() {
       className="min-h-screen flex flex-col"
       style={{ background: 'var(--bg-0)', color: 'var(--tx-1)' }}
     >
-      <SiteSubNav current="heatmap" />
 
       <main className="flex-1 pt-10 pb-16 px-4 max-w-7xl w-full mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
           <h1
-            className={`grad-text ${isDark ? 'grad-text-dark' : 'grad-text-light'} text-3xl sm:text-4xl font-bold mb-2`}
+            className={`grad-text text-3xl sm:text-4xl font-bold mb-2`}
           >
             星曜分布热力图
           </h1>
@@ -264,7 +242,7 @@ export default function HeatmapPage() {
                       {data.palaces.map((branch) => {
                         const count = data.starPalace[star]?.[branch] || 0;
                         const pct = data.totalCharts > 0 ? (count / data.totalCharts) * 100 : 0;
-                        const { bg, fg } = getCellColors(count, globalMax, isDark);
+                        const bg = getColor(count, globalMax), fg = 'var(--tx-0)';
                         const isSelected = activeCell?.star === star && activeCell?.palace === branch;
                         return (
                           <td
@@ -344,7 +322,7 @@ export default function HeatmapPage() {
               >
                 {Array.from({ length: 20 }, (_, i) => {
                   const t = i / 19;
-                  const { bg } = getCellColors(t * globalMax, globalMax, isDark);
+                  const bg = getColor(t * globalMax, globalMax);
                   return <div key={i} className="w-4 sm:w-5 h-full" style={{ backgroundColor: bg }} />;
                 })}
               </div>

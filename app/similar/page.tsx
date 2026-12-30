@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import BirthForm from '@/components/BirthForm';
-import SiteSubNav from '@/components/SiteSubNav';
 import type { BirthInfo, SiHua, ZiweiChart } from '@/lib/ziwei/types';
 import { BRANCHES, STEMS } from '@/lib/ziwei/constants';
 import { MAJOR_STARS } from '@/lib/ziwei/similarity';
@@ -86,7 +85,6 @@ export default function SimilarPage() {
       className="min-h-screen flex flex-col"
       style={{ background: 'var(--bg-0)', color: 'var(--tx-1)' }}
     >
-      <SiteSubNav current="similar" />
 
       <main className="flex-1 pt-10 pb-16 px-4 max-w-6xl w-full mx-auto">
         {/* 标题 */}

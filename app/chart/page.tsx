@@ -6,7 +6,6 @@ import InsightPanel from '@/components/InsightPanel';
 import type { TimeView } from '@/components/TimeNav';
 import { generateChart } from '@/lib/ziwei/algorithm';
 import type { BirthInfo, ZiweiChart, Palace, Star } from '@/lib/ziwei/types';
-import SiteSubNav from '../../components/SiteSubNav';
 import PatternsCard from '../../components/PatternsCard';
 import FamousPersonCard from '../../components/FamousPersonCard';
 import StarDetailPanel from '../../components/StarDetailPanel';
@@ -229,7 +228,6 @@ export default function ChartPage() {
   if (!chart) {
     return (
       <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg-0)', color: 'var(--tx-1)' }}>
-        <SiteSubNav current="chart" />
         <ChartUrlBootstrap
           onBootChart={(built) => {
             setChart(built);
@@ -302,7 +300,6 @@ export default function ChartPage() {
   // ── 已起盘：命盘 + 格局卡片 + 解读面板 ──
   return (
     <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg-0)', color: 'var(--tx-1)' }}>
-      <SiteSubNav current="chart" />
 
       <main className="flex-1 w-full mx-auto" style={{ maxWidth: 1320, padding: '20px 16px 48px' }}>
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">

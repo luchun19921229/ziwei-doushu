@@ -1,8 +1,6 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import SiteSubNav from '@/components/SiteSubNav';
-import { useTheme } from '@/components/ThemeProvider';
 
 interface PatternStat {
   name: string;
@@ -55,8 +53,6 @@ const LEVEL_CONFIG: Record<string, { label: string; tokenColor: string; softBg: 
 };
 
 export default function PatternsPage() {
-  const { theme } = useTheme();
-  const isDark = theme === 'dark';
 
   const [data, setData] = useState<PatternStatsData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -106,13 +102,12 @@ export default function PatternsPage() {
       className="min-h-screen flex flex-col"
       style={{ background: 'var(--bg-0)', color: 'var(--tx-1)' }}
     >
-      <SiteSubNav current="patterns" />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 pt-10 pb-16">
         {/* Header */}
         <div className="text-center mb-10">
           <h1
-            className={`grad-text ${isDark ? 'grad-text-dark' : 'grad-text-light'} text-3xl sm:text-4xl font-bold mb-2.5`}
+            className={`grad-text text-3xl sm:text-4xl font-bold mb-2.5`}
           >
             格局统计分析
           </h1>

@@ -1,4 +1,5 @@
 'use client';
+import Glyph from '@/components/Glyph';
 
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -8,17 +9,17 @@ import ShareCardCanvas, { captureShareCard, downloadDataURL } from './ShareCardC
 interface ShareModalProps {
   open: boolean;
   onClose: () => void;
-  shareUrl: string;
   chart: ZiweiChart | null;
-  birth: { year: string; month: string; day: string; hour: string; minute: string; gender: 'male' | 'female'; city?: string };
   highlight?: string;
 }
 
-export default function ShareModal({ open, onClose, shareUrl, chart, birth, highlight }: ShareModalProps) {
+export default function ShareModal({ open, onClose, chart, highlight }: ShareModalProps) {
   const [copied, setCopied] = useState(false);
   const [downloading, setDownloading] = useState(false);
 
   const copyLink = async () => {
+    // 仅分享起盘入口，避免把当前地址中的姓名和生辰复制出去。
+    const shareUrl = new URL('/chart', window.location.origin).href;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
@@ -56,7 +57,7 @@ export default function ShareModal({ open, onClose, shareUrl, chart, birth, high
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-          style={{ background: 'rgba(0,0,0,0.65)', backdropFilter: 'blur(4px)' }}
+          style={{ background: 'var(--bdr)', backdropFilter: 'blur(4px)' }}
           onClick={onClose}
         >
           <motion.div
@@ -68,40 +69,40 @@ export default function ShareModal({ open, onClose, shareUrl, chart, birth, high
             className="rounded-2xl overflow-hidden"
             style={{
               background: 'white',
-              maxWidth: '680px',
+              maxWidth: '720px',
               width: '100%',
               maxHeight: '92vh',
               overflowY: 'auto',
-              boxShadow: '0 24px 60px rgba(0,0,0,0.3)',
+              boxShadow: '0 24px 60px var(--bdr)',
             }}
           >
             {/* 顶部标题 */}
             <div style={{
               padding: '14px 18px',
-              borderBottom: '1px solid rgba(184,146,42,0.15)',
+              borderBottom: '1px solid var(--bdr)',
               display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             }}>
-              <div style={{ fontSize: '14px', fontWeight: 600, color: '#3d2f10', letterSpacing: '0.12em' }}>
-                ✦ 分享命盘
+              <div style={{ fontSize: '14px', fontWeight: 600, color: 'var(--tx-2)', letterSpacing: '0.12em' }}>
+                <Glyph name="spark"/> 分享命盘
               </div>
               <button onClick={onClose}
                 style={{
                   width: '28px', height: '28px', borderRadius: '50%', border: 'none',
-                  background: 'rgba(0,0,0,0.05)', color: '#666', fontSize: '16px',
+                  background: 'var(--bg-1)', color: '#666', fontSize: '16px',
                   cursor: 'pointer', lineHeight: 1,
                 }}
-              >×</button>
+               aria-label="关闭"><Glyph name="close"/></button>
             </div>
 
             {/* 卡片图预览（实际渲染） */}
-            <div style={{ padding: '20px', background: '#fbf6e8', display: 'flex', justifyContent: 'center', overflowX: 'auto' }}>
+            <div style={{ padding: '20px', background: 'var(--bg-1)', display: 'flex', justifyContent: 'safe center', overflowX: 'auto' }}>
               {chart && (
-                <ShareCardCanvas chart={chart} birth={birth} highlight={highlight} />
+                <ShareCardCanvas chart={chart} highlight={highlight} />
               )}
             </div>
 
-            <div style={{ padding: '0 20px 12px', textAlign: 'center', fontSize: '11px', color: '#a89b7c', letterSpacing: '0.05em' }}>
-              ↑ 朋友圈 / 微信 / 抖音 / 小红书 都能用
+            <div style={{ padding: '0 20px 12px', textAlign: 'center', fontSize: '11px', color: 'var(--tx-2)', letterSpacing: '0.05em' }}>
+              分享图已隐藏姓名、出生日期、时间和地点
             </div>
 
             {/* 操作区 */}
@@ -109,35 +110,35 @@ export default function ShareModal({ open, onClose, shareUrl, chart, birth, high
               <button onClick={downloadImage} disabled={downloading}
                 style={{
                   padding: '14px', borderRadius: '10px', border: 'none',
-                  background: 'linear-gradient(135deg, #d4a948 0%, #b8922a 100%)',
+                  background: 'linear-gradient(135deg, var(--ac) 0%, var(--ac) 100%)',
                   color: 'white', fontSize: '14px', fontWeight: 600, letterSpacing: '0.15em',
                   cursor: downloading ? 'not-allowed' : 'pointer',
-                  boxShadow: '0 4px 12px rgba(184,146,42,0.3)',
+                  boxShadow: '0 4px 12px var(--bdr)',
                   opacity: downloading ? 0.7 : 1,
                 }}
               >
-                {downloading ? '生成中…' : '⬇ 下载分享图'}
+                {downloading ? '生成中…' : '下载分享图'}
               </button>
 
               <button onClick={copyLink}
                 style={{
                   padding: '14px', borderRadius: '10px',
-                  border: '1px solid rgba(184,146,42,0.4)', background: 'white',
-                  color: '#b8922a', fontSize: '14px', fontWeight: 500, letterSpacing: '0.12em',
+                  border: '1px solid var(--bdr)', background: 'white',
+                  color: 'var(--ac)', fontSize: '14px', fontWeight: 500, letterSpacing: '0.12em',
                   cursor: 'pointer',
                 }}
               >
-                {copied ? '✓ 已复制链接' : '🔗 复制命盘链接'}
+                {copied ? '已复制链接' : '复制起盘入口'}
               </button>
 
               <div style={{
-                fontSize: '11px', color: '#a89b7c', lineHeight: 1.7,
-                padding: '10px 12px', background: 'rgba(184,146,42,0.05)',
+                fontSize: '11px', color: 'var(--tx-2)', lineHeight: 1.7,
+                padding: '10px 12px', background: 'var(--bg-1)',
                 borderRadius: '8px', marginTop: '4px',
               }}>
-                <div style={{ marginBottom: '4px', fontWeight: 600, color: '#8b6a14' }}>使用提示：</div>
+                <div style={{ marginBottom: '4px', fontWeight: 600, color: 'var(--ac)' }}>使用提示：</div>
                 · 下载图片可发朋友圈 / 抖音 / 小红书<br />
-                · 复制链接发给微信好友，对方点开看自己的盘起点
+                · 链接仅打开空白起盘表单，不包含个人信息
               </div>
             </div>
           </motion.div>

@@ -102,22 +102,8 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
   };
 
   return (
-    <div style={{ background: 'var(--bg-page)', minHeight: '100vh' }}>
+    <div className="atlas" style={{ minHeight: '100vh' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      {/* 顶栏 */}
-      <div className="px-6 py-4 flex items-center justify-between"
-        style={{ borderBottom: '1px solid rgba(184,146,42,0.15)', background: 'var(--bg-page)' }}>
-        <Link href="/" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.3em', textDecoration: 'none' }}>
-          ← 首页
-        </Link>
-        <div style={{ fontSize: '12px', color: 'var(--tx-3)', letterSpacing: '0.2em' }}>
-          倪师方法论 · 知识库
-        </div>
-        <Link href="/chart" style={{ fontSize: '12px', color: 'var(--ac)', letterSpacing: '0.2em', textDecoration: 'none' }}>
-          起盘 →
-        </Link>
-      </div>
 
       <article className="max-w-3xl mx-auto px-6 py-12">
         {/* 面包屑 */}
@@ -183,9 +169,9 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
         <div style={{
           margin: '40px 0 30px',
           padding: '24px',
-          background: 'linear-gradient(135deg, rgba(212,169,72,0.15) 0%, rgba(184,146,42,0.06) 100%)',
+          background: 'linear-gradient(135deg, var(--bdr) 0%, var(--bg-1) 100%)',
           borderRadius: '14px',
-          border: '1px solid rgba(184,146,42,0.3)',
+          border: '1px solid var(--bdr)',
           textAlign: 'center',
         }}>
           <div style={{ fontSize: '14px', color: 'var(--tx-0)', fontWeight: 600, letterSpacing: '0.1em', marginBottom: '6px' }}>
@@ -197,14 +183,14 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
           <Link href="/chart" style={{
             display: 'inline-block',
             padding: '12px 28px',
-            background: 'linear-gradient(135deg, #d4a948 0%, #b8922a 100%)',
+            background: 'linear-gradient(135deg, var(--ac) 0%, var(--ac) 100%)',
             color: 'white',
             borderRadius: '999px',
             fontSize: '14px',
             fontWeight: 600,
             letterSpacing: '0.15em',
             textDecoration: 'none',
-            boxShadow: '0 4px 12px rgba(184,146,42,0.3)',
+            boxShadow: '0 4px 12px var(--bdr)',
           }}>
             立即起盘 →
           </Link>
@@ -223,7 +209,7 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
                     fontSize: '12px',
                     padding: '6px 12px',
                     background: 'var(--bg-card)',
-                    border: '1px solid rgba(184,146,42,0.25)',
+                    border: '1px solid var(--bdr)',
                     borderRadius: '999px',
                     color: 'var(--tx-2)',
                     textDecoration: 'none',
@@ -247,7 +233,7 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
                   fontSize: '12px',
                   padding: '6px 12px',
                   background: 'var(--bg-card)',
-                  border: '1px solid rgba(184,146,42,0.25)',
+                  border: '1px solid var(--bdr)',
                   borderRadius: '999px',
                   color: 'var(--tx-2)',
                   textDecoration: 'none',
@@ -263,8 +249,8 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
         <div style={{
           marginTop: '40px',
           padding: '16px 20px',
-          background: 'rgba(184,146,42,0.04)',
-          border: '1px dashed rgba(184,146,42,0.25)',
+          background: 'var(--bg-1)',
+          border: '1px dashed var(--bdr)',
           borderRadius: '10px',
           textAlign: 'center',
         }}>
@@ -272,13 +258,13 @@ export default async function KnowledgePage({ params }: { params: Promise<{ star
             想读原典？
           </div>
           <Link href="/library" style={{ fontSize: '13px', color: 'var(--ac)', fontWeight: 500, letterSpacing: '0.1em', textDecoration: 'none' }}>
-            📜 查阅古籍原典库 — 紫微斗数全集 / 全书 / 骨髓赋 →
+             查阅古籍原典库 — 紫微斗数全集 / 全书 / 骨髓赋 →
           </Link>
         </div>
       </article>
 
       {/* 页脚 */}
-      <footer style={{ borderTop: '1px solid rgba(184,146,42,0.15)', padding: '20px 24px', textAlign: 'center', fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.1em' }}>
+      <footer style={{ borderTop: '1px solid var(--bdr)', padding: '20px 24px', textAlign: 'center', fontSize: '11px', color: 'var(--tx-3)', letterSpacing: '0.1em' }}>
         <div style={{ marginBottom: '6px' }}>紫微研究 · 基于倪海厦正宗体系 · 仅供学习参考</div>
         <div style={{ opacity: 0.85 }}>本平台不构成任何医疗、投资、法律或重大决策建议</div>
       </footer>
@@ -304,9 +290,9 @@ function Section({ title, children, gradient, minimal }: { title: string; childr
       </h2>
       <div style={{
         background: gradient
-          ? 'linear-gradient(135deg, rgba(212,169,72,0.12) 0%, rgba(184,146,42,0.04) 100%)'
-          : 'var(--bg-card)',
-        border: '1px solid rgba(184,146,42,0.15)',
+          ? 'linear-gradient(135deg, var(--bg-1) 0%, var(--bg-1) 100%)'
+          : 'white',
+        border: '1px solid var(--bdr)',
         borderRadius: '10px',
         padding: minimal ? '14px 18px' : '20px 22px',
       }}>

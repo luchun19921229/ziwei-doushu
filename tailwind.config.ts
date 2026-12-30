@@ -9,39 +9,19 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // 2.0 设计系统色
-        bg: {
-          0: "#FAFAF9",
-          1: "#F4F3EF",
-          2: "#ECEAE4",
-          inv: "#0D0D0B",
-        },
-        tx: {
-          0: "#0D0D0B",
-          1: "#1A1A18",
-          2: "#4A4A45",
-          3: "#8A8A82",
-          inv: "#F0EDE8",
-        },
-        ac: {
-          DEFAULT: "#B8922A",
-          dim: "#7A5F1A",
-        },
-        // 四化语义色
-        lu:   "#2D7A4A",
-        quan: "#1A56A8",
-        ke:   "#8A7018",
-        ji:   "#A83228",
+        bg: { 0: "var(--bg-0)", 1: "var(--bg-1)", 2: "var(--bg-2)" },
+        tx: { 0: "var(--tx-0)", 1: "var(--tx-1)", 2: "var(--tx-2)", 3: "var(--tx-3)" },
+        ac: "var(--ac)", lu: "var(--lu)", quan: "var(--quan)", ke: "var(--ke)", ji: "var(--ji)",
       },
       fontFamily: {
         sans: ["var(--font)"],
         mono: ["var(--font-mono)"],
       },
       boxShadow: {
-        xs: "0 1px 2px rgba(0,0,0,0.05)",
-        sm: "0 2px 8px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04)",
-        md: "0 4px 20px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05)",
-        lg: "0 12px 40px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06)",
+        xs: "var(--sh-xs)",
+        sm: "var(--sh-sm)",
+        md: "var(--sh-md)",
+        lg: "var(--sh-lg)",
       },
       borderRadius: {
         xs: "4px",
